@@ -44,11 +44,25 @@
     .empty { display: none; padding: 24px; border: 1px dashed var(--line); border-radius: 8px; background: rgba(255,255,255,.68); color: var(--muted); text-align: center; }
     @media (max-width: 760px) { .page { padding: 12px; } .brief-grid { grid-template-columns: 1fr 1fr; } .feed-head { display: grid; } }
   </style>
+<style>
+  .return-nav { padding: 10px 16px; }
+  a.return-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 32px; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    font: inherit; font-size: 13px; font-weight: 650;
+    text-decoration: none; white-space: nowrap;
+  }
+  .return-nav .return-link { color: inherit; }
+  a.return-link:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  a.return-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
 </head>
 <body>
   <main class="page">
     <section class="hero" aria-label="Daily brief">
-      <a class="back-link" href="index.html">Back to EisenTower</a>
+      <a class="back-link return-link" href="index.html" aria-label="Back to EisenTower"><span aria-hidden="true">&#8592;</span> EisenTower</a>
       <div>
         <h1>PulseFeeds</h1>
         <div class="date">Signals from the field.</div>

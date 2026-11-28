@@ -158,10 +158,24 @@ body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font
 .metric-delta{font-size:10px;margin-top:2px;}
 .metric-delta.up{color:var(--teal);}.metric-delta.dn{color:var(--amber);}
 </style>
+<style>
+  .return-nav { padding: 10px 16px; }
+  a.return-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 32px; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    font: inherit; font-size: 13px; font-weight: 650;
+    text-decoration: none; white-space: nowrap;
+  }
+  .return-nav .return-link { color: inherit; }
+  a.return-link:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  a.return-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
 </head>
 <body>
-<nav aria-label="EisenTower" style="padding:8px 16px;background:#172331;color:#fff">
-  <a style="color:inherit" href="index.html">Back to EisenTower</a>
+<nav class="return-nav" aria-label="EisenTower">
+  <a class="return-link" href="index.html" aria-label="Back to EisenTower"><span aria-hidden="true">&#8592;</span> EisenTower</a>
 </nav>
 <div class="page">
 
