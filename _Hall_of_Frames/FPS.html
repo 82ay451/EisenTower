@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPS — Forgent Power Solutions | EisenTower Hall of Frames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fps-orange: #ea580c;
+      --fps-dark: #431407;
+      --fps-amber: #d97706;
+      --fps-light: #fff7ed;
+      --text: #1c0a00;
+      --bg: #fff9f5;
+      --surface: #ffffff;
+      --border: #fed7aa;
+      --muted: #78350f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+    .doc-header { background: var(--surface); padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .label-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+    .doc-header h1 { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+    .t-o { color: var(--fps-orange); }
+    .t-a { color: var(--fps-amber); }
+    .t-d { color: var(--fps-dark); }
+    .doc-subtitle { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .gradient-bar { height: 4px; display: flex; margin-top: 28px; }
+    .gradient-bar span { flex: 1; }
+    .toc { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .toc-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+    .toc-inner a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; margin: 6px 0; border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); background: var(--fps-light); border: 1.5px solid var(--border); transition: all .2s; }
+    .toc-inner a:hover { background: var(--fps-orange); color: white; border-color: var(--fps-orange); }
+    .doc-body { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 24px; overflow: hidden; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; user-select: none; transition: background .15s; }
+    .section-header:hover { background: #fff3e8; }
+    .section-header-left { display: flex; align-items: center; gap: 16px; }
+    .section-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--fps-orange); background: var(--fps-light); padding: 3px 8px; border-radius: 6px; }
+    .section-h2 { font-size: 16px; font-weight: 700; }
+    .toggle-icon { font-size: 22px; color: var(--muted); transition: transform .25s; }
+    .section-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+    .section-content { padding: 0 24px 28px; }
+    .section-content.collapsed { display: none; }
+    .section-content p { margin-bottom: 14px; color: #1c0a00; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-card { background: var(--fps-light); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .stat-card.or { background: #fff3e8; border-color: #fdba74; }
+    .stat-card.green { background: #e6f7ee; border-color: #a3d9b8; }
+    .stat-card.red { background: #fdecea; border-color: #f5b8b1; }
+    .stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .timeline { border-left: 2px solid var(--border); margin: 20px 0 8px 8px; }
+    .tl-item { position: relative; padding: 0 0 24px 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--fps-orange); border: 2px solid var(--surface); }
+    .tl-year { font-size: 11px; font-weight: 700; color: var(--fps-orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .tl-text { font-size: 14px; color: #1c0a00; line-height: 1.6; }
+    .callout { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid; }
+    .callout.or { background: var(--fps-light); border-color: var(--fps-orange); }
+    .callout.green { background: #e6f7ee; border-color: #38a169; }
+    .callout.warn { background: #fef8e8; border-color: #d4a017; }
+    .callout.dark { background: #fde8d4; border-color: var(--fps-dark); }
+    .callout p { margin: 0; font-size: 14px; }
+    .boss-card { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; background: var(--fps-light); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    @media(max-width:600px){ .boss-card { grid-template-columns: 1fr; } }
+    .boss-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .boss-title { font-size: 12px; font-weight: 600; color: var(--fps-orange); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .boss-fact { display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .boss-fact .label { font-weight: 600; color: var(--muted); min-width: 90px; }
+    .boss-right p { font-size: 14px; color: #1c0a00; line-height: 1.65; }
+    .track-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+    .track-table th { background: var(--fps-light); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); padding: 10px 12px; text-align: right; border-bottom: 2px solid var(--border); }
+    .track-table th:first-child { text-align: left; }
+    .track-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); color: #1c0a00; }
+    .track-table td:first-child { text-align: left; font-weight: 600; }
+    .track-table tr.hl { background: var(--fps-light); font-weight: 700; }
+    .track-table tr.hl td { color: var(--fps-dark); }
+    .track-table td.red { color: #c53030; }
+    .track-table td.green { color: #276749; }
+    .sit-item { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
+    .sit-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .tag-up { background: #e6f7ee; color: #1a7a40; }
+    .tag-watch { background: #fef8e8; color: #8a6000; }
+    .tag-risk { background: #fdecea; color: #b91c1c; }
+    .sit-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .sit-item p { font-size: 14px; margin: 0; color: #1c0a00; }
+    .comp-player { background: var(--fps-light); border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 8px; }
+    .comp-player.self { border-color: var(--fps-orange); background: #fff3e8; }
+    .comp-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .comp-share-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+    .comp-bar-fill { height: 100%; border-radius: 3px; }
+    .comp-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .comp-verdict { font-size: 13px; padding: 10px 14px; border-radius: 6px; margin-top: 10px; background: var(--fps-light); color: var(--fps-dark); }
+    .portfolio-card { border: 1.5px solid var(--fps-orange); border-radius: 12px; overflow: hidden; margin-top: 8px; }
+    .portfolio-card-header { background: linear-gradient(135deg, var(--fps-dark) 0%, var(--fps-orange) 100%); color: white; padding: 24px; }
+    .port-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+    .portfolio-card-header h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .portfolio-card-header p { font-size: 14px; opacity: .85; line-height: 1.6; }
+    .portfolio-card-body { padding: 24px; }
+    .bucket-fit { background: var(--fps-light); border-radius: 8px; padding: 16px; }
+    .bucket-fit h4 { font-size: 14px; font-weight: 700; color: var(--fps-dark); margin-bottom: 8px; }
+    .bucket-fit p { font-size: 14px; color: var(--fps-dark); margin: 0; line-height: 1.65; }
+    .doc-footer { background: var(--fps-dark); color: rgba(255,255,255,.6); padding: 28px 0; margin-top: 40px; font-size: 12px; text-align: center; }
+    .doc-footer p { line-height: 1.8; }
+    #back-to-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--fps-orange); color: white; border: none; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .3s; display: flex; align-items: center; justify-content: center; }
+    #back-to-top.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<nav aria-label="Hall of Frames" style="padding:10px 16px;font:inherit">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font-size:13px"><span aria-hidden="true">&#8592;</span> Hall of Frames</a>
+</nav>
+<div class="doc-header">
+  <div class="container">
+    <div class="label-tag">EisenTower · Hall of Frames</div>
+    <h1><span class="t-o">F</span><span class="t-a">P</span><span class="t-d">S</span> — Forgent Power Solutions</h1>
+    <div class="doc-subtitle">Understanding Forgent Power Solutions — Power Infrastructure for the AI Era</div>
+    <div class="doc-meta">
+      <span>📅 Written November 28, 2026</span>
+      <span>📊 NYSE: FPS</span>
+      <span>⚡ IPO February 5, 2026 · FY ends June</span>
+    </div>
+    <div class="gradient-bar">
+      <span style="background:var(--fps-orange)"></span>
+      <span style="background:var(--fps-amber)"></span>
+      <span style="background:var(--fps-dark)"></span>
+      <span style="background:#9a3412"></span>
+    </div>
+  </div>
+</div>
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
+    <a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a>
+    <a href="#s9">9</a><a href="#s10">10</a>
+  </div>
+</nav>
+<div class="doc-body">
+
+  <section class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">01</div><div class="section-h2">Who are they?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>Forgent Power Solutions คือบริษัทที่ทำ <strong>electrical power distribution equipment</strong> สำหรับ data center, utility grid, และ critical infrastructure — ถ้า AI คือสมอง GPU คือ processor, cooling คือ thermal — ไฟฟ้าคือ lifeblood ที่ทำให้ทั้งระบบทำงาน Forgent ทำอุปกรณ์ที่จ่ายไฟให้ทุกอย่าง</p>
+      <p>เป็น pure-play power infrastructure ที่ <strong>IPO บน NYSE วันที่ 5 กุมภาพันธ์ 2026</strong> ท่ามกลาง AI-driven data center boom ที่ทำให้ทุก hyperscaler แย่งกันสร้าง data center ใหม่ FPS อยู่ในตำแหน่งที่จะ capture wave นั้น</p>
+      <div class="stat-grid">
+        <div class="stat-card or"><div class="stat-label">FY2026 Revenue</div><div class="stat-value">$1.42B</div><div class="stat-sub">+89% YoY · FY ends June 2026</div></div>
+        <div class="stat-card or"><div class="stat-label">Q1 FY2027 Revenue</div><div class="stat-value">$479M</div><div class="stat-sub">+69% YoY · Q ended Sept 2026</div></div>
+        <div class="stat-card green"><div class="stat-label">Q1 FY2027 Net Income</div><div class="stat-value">$55M</div><div class="stat-sub">Adj EBITDA $105M · EPS $0.18</div></div>
+        <div class="stat-card or"><div class="stat-label">FY2027 Revenue Guidance</div><div class="stat-value">$2.45–2.65B</div><div class="stat-sub">Raised after Q1 · 69%+ growth</div></div>
+        <div class="stat-card or"><div class="stat-label">Q1 FY2027 Orders</div><div class="stat-value">~2x YoY</div><div class="stat-sub">Backlog covers full-year outlook</div></div>
+        <div class="stat-card or"><div class="stat-label">Data Center Mix</div><div class="stat-value">~59%</div><div class="stat-sub">Of FY2026 revenue from DC customers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">02</div><div class="section-h2">Journey</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">ก่อน IPO</div><div class="tl-text"><strong>Private Company</strong> — ทำ power distribution equipment สำหรับ industrial และ utility customers โดยไม่เป็นที่รู้จักในตลาดหุ้น รากฐานอยู่ที่ electrical grid infrastructure</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">กุมภาพันธ์ 2026</div><div class="tl-text"><strong>IPO บน NYSE</strong> — เข้าตลาดด้วย power infrastructure positioning ที่ตรงกับ AI data center supercycle เวลาเข้าตลาด perfect — hyperscaler กำลังขยาย capex อย่างก้าวกระโดด</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">FY2026 (ended June 2026)</div><div class="tl-text"><strong>$1.42B Revenue — +89% YoY</strong> — ปีแรกในฐานะ public company ทำ revenue เกือบ $1.5B โดย 59% มาจาก data center customers ซึ่งเป็น confirmation ว่า AI infrastructure spend จริง</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Q1 FY2027 (ก.ย. 2026)</div><div class="tl-text"><strong>$479M Revenue · Orders 2x YoY</strong> — Q แรกของ FY2027 ทำ revenue $479M, +69% YoY orders double จาก prior year backlog covers raised full-year guidance</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">FY2027 Outlook</div><div class="tl-text"><strong>$2.45–2.65B Revenue Guidance</strong> — Raised guidance หลัง Q1 strong Q2 guided $560–590M บ่งชี้ว่า momentum ไม่ชะลอ</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">03</div><div class="section-h2">Track Record</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <table class="track-table">
+        <thead><tr><th>Period</th><th>Revenue</th><th>YoY</th><th>Net Income</th><th>Adj EBITDA</th></tr></thead>
+        <tbody>
+          <tr><td>FY2025 (June 2025)</td><td>~$752M est</td><td>Base</td><td>—</td><td>—</td></tr>
+          <tr class="hl"><td>FY2026 (June 2026) ✦</td><td>$1.42B</td><td class="green">+89%</td><td>~$73–106M</td><td>—</td></tr>
+          <tr><td>Q1 FY2027 (Sept 2026)</td><td>$479M</td><td class="green">+69%</td><td>$55M</td><td>$105M</td></tr>
+          <tr><td>Q2 FY2027 (Guided)</td><td>$560–590M</td><td class="green">~60%+</td><td>—</td><td>—</td></tr>
+          <tr><td>FY2027E (Full Year)</td><td>$2.45–2.65B</td><td class="green">~75%+</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="callout green"><p><strong>Backlog Visibility:</strong> Q1 FY2027 orders were ~2x prior year และ backlog ครอบคลุม full-year guidance ที่ raise แล้ว — นั่นหมายความว่า $2.45–2.65B FY2027 เป็น achievable มาก ไม่ใช่แค่ aspirational เพราะ order book อยู่แล้ว</p></div>
+      <div class="callout warn"><p><strong>Net Income Discrepancy:</strong> แหล่งข้อมูลรายงาน FY2026 net income ต่างกัน — $72.9M กับ $106M ต้องตรวจสอบ 10-K SEC filing โดยตรงก่อนใช้ตัวเลขนี้ในการตัดสินใจ</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">04</div><div class="section-h2">Know their Boss</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="boss-card">
+        <div class="boss-left">
+          <div class="boss-name">Management Team</div>
+          <div class="boss-title">CEO / Leadership</div>
+          <div class="boss-fact"><span class="label">IPO ปี</span><span>กุมภาพันธ์ 2026</span></div>
+          <div class="boss-fact"><span class="label">สถานะ</span><span>New public company · Proving track</span></div>
+          <div class="boss-fact"><span class="label">Sector</span><span>Electrical power distribution</span></div>
+        </div>
+        <div class="boss-right">
+          <p>FPS เพิ่ง IPO ในปี 2026 ทำให้ข้อมูล public leadership profile ยังจำกัด — ต่างจาก company ที่ trade มาหลายปี ยังไม่มีประวัติ CEO ที่ยาวในฐานะ public company</p>
+          <p style="margin-top:12px">สิ่งที่สำคัญกว่า CEO profile คือ <strong>execution track</strong> — ในไตรมาสแรกในฐานะ public company FPS ทำ revenue $479M, net income $55M, และ orders 2x YoY นั่นคือ team ที่ deliver ไม่ใช่แค่ promise</p>
+          <p style="margin-top:12px">การ raise guidance หลัง Q1 strong แสดงว่า management มี confidence ใน backlog และ pipeline ซึ่งในอุตสาหกรรม power equipment ที่ lead time ยาว นั่นเป็น positive signal</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">05</div><div class="section-h2">What do they Actually Do?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout or"><p><strong>Power Distribution Equipment:</strong> Forgent ผลิตอุปกรณ์ที่จ่าย distribute และ manage ไฟฟ้าในระดับ medium-to-high voltage ให้กับ data center, utility infrastructure, และ critical facilities — เช่น switchgear, transformers, power distribution units, busway systems</p></div>
+      <div class="callout or"><p><strong>Data Center Focus (~59% FY2026):</strong> hyperscaler อย่าง AWS, Google, Microsoft ต้องการ power infrastructure ที่ reliable เมื่อ AI training ต้องการไฟฟ้ามากขึ้น 10x จาก traditional server FPS อยู่ในตำแหน่งที่จะ capture ทุก MW ที่ build ใหม่</p></div>
+      <div class="callout green"><p><strong>Utility Grid — Balance:</strong> ส่วนที่เหลือ 41% ของ revenue มาจาก utility grid modernization ซึ่งเป็น independent driver — รัฐบาลและ utilities กำลัง upgrade grid เพื่อรองรับ EV, renewable, และ AI-driven demand surge</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">06</div><div class="section-h2">How they Make Money</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>FPS ขาย <strong>capital equipment</strong> — ไม่ใช่ recurring SaaS แต่เป็น project-based manufacturing ที่มี backlog ยาว lead time หลายเดือน และ gross margin ที่ค่อนข้างคงที่</p>
+      <div class="callout or"><p><strong>Project + Backlog Model:</strong> ลูกค้าสั่ง equipment ล่วงหน้า FPS build ตาม spec ส่งมอบและรับรู้ revenue ตาม completion revenue model นี้ทำให้ backlog เป็น leading indicator ที่สำคัญมาก — Q1 FY2027 orders 2x = FY2027 revenue ที่ cover แล้ว</p></div>
+      <div class="callout green"><p><strong>Margin Trajectory:</strong> Q1 FY2027 Adj EBITDA $105M บน revenue $479M = ~21.9% EBITDA margin สำหรับ industrial manufacturer ที่ขาย capital equipment นี่เป็น margin ที่ดีและบ่งชี้ pricing power ท่ามกลาง demand ที่ exceed supply</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">07</div><div class="section-h2">How they Compound</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout or"><p><strong>AI Capex Cycle — Secular Tailwind:</strong> hyperscaler ไม่ได้ build AI data center one-time — AWS, Google, Microsoft, Meta ล้วน guide ว่าจะเพิ่ม capex YoY ตลอด decade ทุก MW ใหม่ต้องมี power distribution infrastructure = FPS TAM เพิ่มขึ้นทุกปี</p></div>
+      <div class="callout green"><p><strong>Grid Modernization — Second Engine:</strong> สหรัฐมีแผนลงทุน grid infrastructure หลาย trillion ใน next decade IRA (Inflation Reduction Act) + Infrastructure Bill + utility upgrade = second independent growth driver ที่ไม่ขึ้นกับ AI</p></div>
+      <div class="callout dark"><p><strong>Supply Constraint = Pricing Power:</strong> ในช่วงที่ AI data center demand surge เร็วกว่า manufacturer สามารถ ramp — ผู้ผลิตที่มี capacity มีอำนาจต่อรองสูง FPS raise guidance หลัง Q1 strong แสดงว่า demand ยังเกิน supply</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">08</div><div class="section-h2">Current Situation &amp; Positioning</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="sit-item"><div class="sit-tag tag-up">📈 Momentum</div><h4>Orders 2x YoY — Backlog Covers FY2027</h4><p>Q1 FY2027 orders double จาก prior year backlog ครอบคลุม $2.45–2.65B FY2027 guidance ทั้งหมด ซึ่งหมายความว่า FY2027 revenue เป็นเรื่อง execution ไม่ใช่ uncertainty</p></div>
+      <div class="sit-item"><div class="sit-tag tag-up">📈 Momentum</div><h4>Revenue Guidance Raised — Q2 $560–590M</h4><p>หลัง Q1 strong บริษัท raise full-year guidance เป็น $2.45–2.65B และ guide Q2 $560–590M momentum ไม่ชะลอ ถ้า Q2 hit จะเป็น consecutive beat-and-raise</p></div>
+      <div class="sit-item"><div class="sit-tag tag-watch">👁 จับตา</div><h4>หุ้นอยู่ต่ำกว่า High 41%</h4><p>Trefis รายงานว่าหุ้น FPS อยู่ที่ ~41% ต่ำกว่า 52-week high ($66) ในช่วงต้น October 2026 ซึ่งเป็น re-rating opportunity ถ้า FY2027 guidance ทำได้ตาม หรือเป็น warning ถ้าตลาดมองเห็น risk อะไรบางอย่าง</p></div>
+      <div class="sit-item"><div class="sit-tag tag-watch">👁 จับตา</div><h4>New Public Company — Track Record จำกัด</h4><p>IPO กุมภาพันธ์ 2026 ทำให้ public track record มีแค่ 3-4 ไตรมาส ยังไม่รู้ว่า management จะ navigate cycle downturns ได้อย่างไร ถ้า hyperscaler pause capex</p></div>
+      <div class="sit-item"><div class="sit-tag tag-risk">⚠️ Risk</div><h4>Project Concentration &amp; Delivery Risk</h4><p>Power equipment เป็น project-based revenue recognition ถ้า project delay หรือ customer reschedule revenue อาจ shift quarter-to-quarter ทำให้ quarterly miss ได้แม้ full-year trajectory ดี</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">09</div><div class="section-h2">Peers and Competitors</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="comp-player self"><div class="comp-name">Forgent Power Solutions (FPS)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:15%;background:var(--fps-orange)"></div></div><div class="comp-detail">New IPO 2026 · pure-play AI power infra · $1.42B FY2026 revenue · 59% DC mix · backlog-covered growth · fastest growing in sector</div></div>
+      <div class="comp-player"><div class="comp-name">Eaton Corporation (ETN)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:50%;background:#003399"></div></div><div class="comp-detail">$billion-scale industrial · power management · data center products · legacy revenue base ทำให้ growth rate % ต่ำกว่า FPS แต่ scale และ stability สูงกว่ามาก</div></div>
+      <div class="comp-player"><div class="comp-name">Vertiv Holdings (VRT)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:35%;background:#cc0000"></div></div><div class="comp-detail">AI data center thermal + power · similar thesis กับ FPS แต่เน้น thermal management + UPS · market cap ใหญ่กว่า FPS หลายเท่า เป็น peer ที่ใกล้ที่สุด</div></div>
+      <div class="comp-player"><div class="comp-name">Schneider Electric (SCHN)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:40%;background:#3dcd58"></div></div><div class="comp-detail">ยักษ์ใหญ่ global power management + automation · data center solutions · French multinational · scale ใหญ่มาก แต่ growth rate % ต่ำกว่า FPS เนื่องจาก base ใหญ่</div></div>
+      <div class="comp-verdict">FPS growth rate สูงกว่า peers มาก เพราะ base เล็กกว่า — แต่ถ้า FPS ทำ FY2027 $2.5B+ ได้จริง จะเริ่ม trade ใน same tier กับ Vertiv</div>
+    </div>
+  </section>
+
+  <section class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">10</div><div class="section-h2">Their Seat in Jay's Universe</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="portfolio-card">
+        <div class="portfolio-card-header">
+          <div class="port-label">Shon's Assessment — Bucket Recommendation</div>
+          <h3>Wave Portfolio (25%)</h3>
+          <p>Wave holds businesses with strong growth vectors, emerging moats, or re-rating catalysts. Wave is not permanent — it graduates to Core when durable earnings are proven.</p>
+        </div>
+        <div class="portfolio-card-body">
+          <p style="margin-bottom:16px">FPS มี secular tailwind ที่แท้จริง (AI capex + grid modernization) และ execution ที่ solid (orders 2x, guidance raised) แต่เป็น new public company ที่มี track record สั้น และ project-based model มี lumpy revenue risk</p>
+          <div class="bucket-fit">
+            <h4>📊 Verdict: FPS → Wave — High Conviction แต่ Track Record ยังสั้นเกินไปสำหรับ Core</h4>
+            <p>FPS เป็น Wave เพราะ: (1) IPO กุมภาพันธ์ 2026 — ยังไม่ผ่าน market cycle ใดๆ ในฐานะ public company (2) Project revenue model → ความเสี่ยงจาก quarter-to-quarter lumpy (3) CEO / leadership profile ไม่ชัดเจนในฐานะ public company yet อย่างไรก็ตาม: backlog คือ hard evidence ไม่ใช่ guidance อากาศ — ถ้า FY2027 $2.5B ทำได้จริงและ consistent profitable → Core เป็นไปได้ใน FY2028</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="doc-footer">
+  <div class="container">
+    <p>EisenTower · Hall of Frames — FPS / Forgent Power Solutions, Inc.</p>
+    <p>Source: SEC 8-K FY2026 & Q1 FY2027 · StockTitan 10-K Summary · MarketBeat Q1 Call · Written November 28, 2026</p>
+    <p>For informational purposes only. Not investment advice.</p>
+  </div>
+</footer>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  function toggleSection(h){ const c=h.nextElementSibling; const col=c.classList.contains('collapsed'); h.classList.toggle('collapsed',!col); c.classList.toggle('collapsed',!col); }
+  const btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',()=>btn.classList.toggle('visible',scrollY>300));
+  document.querySelectorAll('.toc-inner a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'});}));
+</script>
+</body>
+</html>

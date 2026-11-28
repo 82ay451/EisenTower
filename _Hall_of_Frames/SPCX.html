@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPCX — SpaceX | EisenTower Hall of Frames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sx-black: #000000;
+      --sx-blue: #005288;
+      --sx-navy: #1a1a3e;
+      --sx-silver: #8a97a8;
+      --text: #1a1a2e;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #dde6f0;
+      --muted: #6b7a8d;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+    .doc-header { background: var(--surface); padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .label-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+    .doc-header h1 { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+    .ticker-s { color: var(--sx-black); }
+    .ticker-p { color: var(--sx-blue); }
+    .ticker-c { color: var(--sx-navy); }
+    .ticker-x { color: var(--sx-silver); }
+    .doc-subtitle { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .gradient-bar { height: 4px; display: flex; margin-top: 28px; }
+    .gradient-bar span { flex: 1; }
+    .toc { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .toc-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+    .toc-inner a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; margin: 6px 0; border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); background: var(--bg); border: 1.5px solid var(--border); transition: all .2s; }
+    .toc-inner a:hover { background: var(--sx-blue); color: white; border-color: var(--sx-blue); }
+    .doc-body { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 24px; overflow: hidden; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; user-select: none; transition: background .15s; }
+    .section-header:hover { background: #f0f4f8; }
+    .section-header-left { display: flex; align-items: center; gap: 16px; }
+    .section-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--sx-blue); background: #e0edf8; padding: 3px 8px; border-radius: 6px; }
+    .section-h2 { font-size: 16px; font-weight: 700; }
+    .toggle-icon { font-size: 22px; color: var(--muted); transition: transform .25s; }
+    .section-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+    .section-content { padding: 0 24px 28px; }
+    .section-content.collapsed { display: none; }
+    .section-content p { margin-bottom: 14px; color: #2d3748; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .stat-card.blue { background: #e0edf8; border-color: #a8c8e8; }
+    .stat-card.green { background: #e6f7ee; border-color: #a3d9b8; }
+    .stat-card.red { background: #fdecea; border-color: #f5b8b1; }
+    .stat-card.silver { background: #f0f2f5; border-color: #c8cfd8; }
+    .stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .timeline { border-left: 2px solid var(--border); margin: 20px 0 8px 8px; }
+    .tl-item { position: relative; padding: 0 0 24px 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--sx-blue); border: 2px solid var(--surface); }
+    .tl-year { font-size: 11px; font-weight: 700; color: var(--sx-blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .tl-text { font-size: 14px; color: #2d3748; line-height: 1.6; }
+    .callout { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid; }
+    .callout.blue { background: #e0edf8; border-color: var(--sx-blue); }
+    .callout.green { background: #e6f7ee; border-color: #38a169; }
+    .callout.red { background: #fdecea; border-color: #e53e3e; }
+    .callout.dark { background: #e8edf5; border-color: var(--sx-navy); }
+    .callout.silver { background: #f0f2f5; border-color: var(--sx-silver); }
+    .callout p { margin: 0; font-size: 14px; }
+    .revenue-breakdown { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    .revenue-breakdown h3 { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .rev-item { margin-bottom: 16px; }
+    .rev-item:last-child { margin-bottom: 0; }
+    .rev-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .rev-name { font-size: 14px; font-weight: 600; }
+    .rev-numbers { font-size: 13px; color: var(--muted); }
+    .rev-bar-bg { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .rev-bar-fill { height: 100%; border-radius: 4px; }
+    .bar-starlink { background: var(--sx-blue); }
+    .bar-space { background: var(--sx-silver); }
+    .bar-ai { background: var(--sx-navy); }
+    .rev-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .boss-card { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    @media(max-width:600px){ .boss-card { grid-template-columns: 1fr; } }
+    .boss-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .boss-title { font-size: 12px; font-weight: 600; color: var(--sx-blue); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .boss-fact { display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .boss-fact .label { font-weight: 600; color: var(--muted); min-width: 90px; }
+    .boss-right p { font-size: 14px; color: #2d3748; line-height: 1.65; }
+    .track-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+    .track-table th { background: var(--bg); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); padding: 10px 12px; text-align: right; border-bottom: 2px solid var(--border); }
+    .track-table th:first-child { text-align: left; }
+    .track-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); color: #2d3748; }
+    .track-table td:first-child { text-align: left; font-weight: 600; }
+    .track-table tr.highlight { background: #e0edf8; font-weight: 700; }
+    .track-table tr.highlight td { color: var(--sx-blue); }
+    .track-table td.red { color: #c53030; }
+    .track-table td.green { color: #276749; }
+    .sit-item { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
+    .sit-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .tag-up { background: #e6f7ee; color: #1a7a40; }
+    .tag-watch { background: #fef8e8; color: #8a6000; }
+    .tag-risk { background: #fdecea; color: #b91c1c; }
+    .sit-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .sit-item p { font-size: 14px; margin: 0; color: #2d3748; }
+    .comp-block { border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .comp-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .comp-segment { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; }
+    .comp-pos { font-size: 12px; font-weight: 600; margin-top: 2px; color: var(--sx-blue); }
+    .comp-player { background: var(--bg); border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 8px; }
+    .comp-player.self { border-color: var(--sx-blue); background: #e0edf8; }
+    .comp-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .comp-share-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+    .comp-bar-fill { height: 100%; border-radius: 3px; }
+    .comp-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .comp-verdict { font-size: 13px; font-weight: 500; padding: 10px 14px; border-radius: 6px; line-height: 1.5; margin-top: 10px; }
+    .comp-verdict.blue { background: #e0edf8; color: #1a4f8a; }
+    .comp-verdict.yellow { background: #fef8e8; color: #8a6000; }
+    .seg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 16px 0; }
+    @media(max-width:600px){ .seg-grid { grid-template-columns: 1fr; } }
+    .seg-card { border-radius: 10px; padding: 16px; border: 1px solid; }
+    .seg-card.starlink { background: #e0edf8; border-color: #a8c8e8; }
+    .seg-card.space { background: #f0f2f5; border-color: #c8cfd8; }
+    .seg-card.ai { background: #e8edf5; border-color: #b0bdd4; }
+    .seg-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; }
+    .seg-rev { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .seg-margin { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .seg-margin.profit { color: #276749; }
+    .seg-margin.loss { color: #c53030; }
+    .seg-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .portfolio-card { border: 1.5px solid var(--sx-blue); border-radius: 12px; overflow: hidden; margin-top: 8px; }
+    .portfolio-card-header { background: linear-gradient(135deg, var(--sx-navy) 0%, var(--sx-blue) 100%); color: white; padding: 24px; }
+    .port-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+    .portfolio-card-header h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .portfolio-card-header p { font-size: 14px; opacity: .85; line-height: 1.6; }
+    .portfolio-card-body { padding: 24px; }
+    .core-traits { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+    .core-trait { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .trait-icon { font-size: 20px; margin-bottom: 6px; }
+    .trait-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .trait-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .not-core { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .not-tag { font-size: 12px; font-weight: 600; background: #fdecea; color: #b91c1c; padding: 4px 10px; border-radius: 20px; }
+    .bucket-fit { background: #e0edf8; border-radius: 8px; padding: 16px; }
+    .bucket-fit h4 { font-size: 14px; font-weight: 700; color: var(--sx-navy); margin-bottom: 8px; }
+    .bucket-fit p { font-size: 14px; color: #1a3a5c; margin: 0; line-height: 1.65; }
+    .warn-box { background: #fef8e8; border: 1px solid #f5d98a; border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 13px; color: #8a6000; }
+    .doc-footer { background: var(--sx-navy); color: rgba(255,255,255,.6); padding: 28px 0; margin-top: 40px; font-size: 12px; text-align: center; }
+    .doc-footer p { line-height: 1.8; }
+    .sx-dot { display: inline-flex; gap: 4px; margin-top: 12px; }
+    .sx-dot span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    #back-to-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--sx-blue); color: white; border: none; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .3s; box-shadow: 0 4px 12px rgba(0,82,136,.4); display: flex; align-items: center; justify-content: center; }
+    #back-to-top.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<nav aria-label="Hall of Frames" style="padding:10px 16px;font:inherit">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font-size:13px"><span aria-hidden="true">&#8592;</span> Hall of Frames</a>
+</nav>
+<div id="top"></div>
+<div class="doc-header">
+  <div class="container">
+    <div class="label-tag">EisenTower · Hall of Frames</div>
+    <h1><span class="ticker-s">S</span><span class="ticker-p">P</span><span class="ticker-c">C</span><span class="ticker-x">X</span> — SpaceX</h1>
+    <div class="doc-subtitle">Understanding Space Exploration Technologies Corp. — Rockets, Starlink, and the AI Bet</div>
+    <div class="doc-meta">
+      <span>📅 Written November 28, 2026</span>
+      <span>📊 Nasdaq: SPCX</span>
+      <span>🚀 Founded 2002 · IPO June 12, 2026</span>
+    </div>
+    <div class="gradient-bar">
+      <span style="background:var(--sx-black)"></span>
+      <span style="background:var(--sx-blue)"></span>
+      <span style="background:var(--sx-navy)"></span>
+      <span style="background:var(--sx-silver)"></span>
+    </div>
+  </div>
+</div>
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
+    <a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a>
+    <a href="#s9">9</a><a href="#s10">10</a>
+  </div>
+</nav>
+<div class="doc-body">
+
+  <section class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">01</div><div class="section-h2">Who are they?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>SpaceX ไม่ใช่แค่บริษัทจรวด ตอนที่ IPO เดือนมิถุนายน 2026 บริษัทเข้าตลาดในฐานะ <strong>conglomerate 3 ขา</strong> — Space (จรวด/Dragon/Starship), Connectivity (Starlink), และ AI (xAI + Grok + X/Twitter) ทั้งหมดอยู่ภายใต้ Elon Musk ผู้ถือสิทธิ์โหวต ~85% ของบริษัท</p>
+      <p>ถ้าต้องนิยามในหนึ่งประโยค: <strong>SpaceX คือบริษัทที่สร้าง internet infrastructure บนอวกาศ, ยานขนส่งระหว่างดาวเคราะห์, และ AI ชื่อ Grok</strong> — และ IPO ใหญ่ที่สุดในประวัติศาสตร์ตลาดหุ้น</p>
+      <div class="stat-grid">
+        <div class="stat-card blue"><div class="stat-label">Revenue FY2025</div><div class="stat-value">$18.7B</div><div class="stat-sub">+43% YoY · รวม xAI/X recast</div></div>
+        <div class="stat-card red"><div class="stat-label">Net Loss FY2025</div><div class="stat-value">$(4.9)B</div><div class="stat-sub">GAAP · xAI drag $(6.4)B op loss</div></div>
+        <div class="stat-card green"><div class="stat-label">Adj EBITDA FY2025</div><div class="stat-value">$6.6B</div><div class="stat-sub">Consolidated · Starlink $7.2B</div></div>
+        <div class="stat-card blue"><div class="stat-label">Starlink Revenue</div><div class="stat-value">$11.4B</div><div class="stat-sub">61% ของ total · Op income $4.4B</div></div>
+        <div class="stat-card silver"><div class="stat-label">IPO Valuation</div><div class="stat-value">~$1.75T</div><div class="stat-sub">IPO $135/share · June 12, 2026</div></div>
+        <div class="stat-card silver"><div class="stat-label">Starlink Subscribers</div><div class="stat-value">~10.3M</div><div class="stat-sub">Q1 2026 · จาก 2.3M ในปี 2023</div></div>
+      </div>
+      <div class="warn-box">⚠️ <strong>หมายเหตุ data:</strong> ตัวเลข FY2025 มาจาก S-1 ที่ filed พฤษภาคม 2026 ตัวเลขก่อนหน้าเป็น estimates จาก WSJ, Payload Space, Sacra — SpaceX เป็น private company มาตลอด 24 ปีก่อน IPO</div>
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">02</div><div class="section-h2">Journey</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2002</div><div class="tl-text"><strong>ก่อตั้ง SpaceX</strong> — Elon Musk ใช้เงิน $100M จากการขาย PayPal ให้ eBay ตั้งบริษัทใน El Segundo, California เป้าหมาย: ลดต้นทุนการขนส่งอวกาศ และสร้าง colony บนดาวอังคาร</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2006–2008</div><div class="tl-text"><strong>Falcon 1 — เกือบตาย 3 ครั้ง</strong> — ล้มเหลว 3 ครั้งแรก เงินเกือบหมด ครั้งที่ 4 วันที่ 28 กันยายน 2008 — Falcon 1 กลายเป็น <strong>จรวดเชื้อเพลิงเหลวลำแรกของบริษัทเอกชนที่ขึ้นสู่วงโคจรได้สำเร็จ</strong></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2010–2012</div><div class="tl-text"><strong>Falcon 9 + Dragon — เข้า ISS</strong> — Dragon กลายเป็นยานพาณิชย์ลำแรกในประวัติศาสตร์ที่ไปเทียบท่า ISS ได้ สัญญา NASA มูลค่าพันล้านดอลลาร์เริ่มไหลเข้า</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2015–2016</div><div class="tl-text"><strong>Reusability Revolution</strong> — Falcon 9 booster ลงจอดแนวตั้งได้สำเร็จ 21 ธันวาคม 2015 ต้นทุน launch ลดลง 10 เท่า เปลี่ยนอุตสาหกรรมอวกาศตลอดกาล</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2019</div><div class="tl-text"><strong>Starlink เริ่ม</strong> — ส่งดาวเทียม batch แรก 60 ดวง เริ่มสร้าง LEO constellation ที่จะกลายเป็น revenue driver ที่ใหญ่ที่สุดของบริษัท</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-text"><strong>ส่งมนุษย์ขึ้นอวกาศ</strong> — Crew Dragon พานักบินอวกาศ NASA ขึ้น ISS 30 พฤษภาคม 2020 ครั้งแรกจากแผ่นดินอเมริกาในรอบ 9 ปี</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">มีนาคม 2025</div><div class="tl-text"><strong>xAI ซื้อ X (Twitter)</strong> — รวม Grok AI model เข้ากับ social platform 300M+ users ทำให้ Grok มีข้อมูล real-time จาก X เป็น training data</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">กุมภาพันธ์ 2026</div><div class="tl-text"><strong>SpaceX ซื้อ xAI</strong> — รวม xAI + X + Grok เข้ากับ SpaceX เตรียม IPO ในฐานะ 3-segment conglomerate</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">12 มิถุนายน 2026</div><div class="tl-text"><strong>SPCX เข้า Nasdaq</strong> — IPO ที่ $135/หุ้น ระดมทุน ~$85.7B valuation ~$1.75T — IPO ใหญ่ที่สุดในประวัติศาสตร์ตลาดหุ้น รวม Nasdaq 100 และ Russell 1000 ทันที</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">03</div><div class="section-h2">Track Record</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>SpaceX เป็น private company 24 ปี ตัวเลขก่อนปี 2025 จึงเป็น estimates ไม่ใช่ audited accounts ตัวเลขปี 2025 มาจาก S-1 ที่ filed ทางการ</p>
+      <table class="track-table">
+        <thead>
+          <tr><th>ปี</th><th>Revenue</th><th>Starlink Rev</th><th>Adj EBITDA</th><th>Net Income</th><th>หมายเหตุ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2022</td><td>~$4.6B</td><td>~$1.4B</td><td>N/A</td><td class="red">~$(559)M</td><td style="font-size:11px;color:var(--muted)">WSJ estimate</td></tr>
+          <tr><td>2023</td><td>~$8.7B</td><td>~$4.2B</td><td>N/A</td><td class="green">~+$3.0B</td><td style="font-size:11px;color:var(--muted)">Payload estimate</td></tr>
+          <tr><td>2024</td><td>~$13.1B</td><td>~$8.2B</td><td>N/A</td><td>N/A</td><td style="font-size:11px;color:var(--muted)">Payload/Sacra est</td></tr>
+          <tr class="highlight"><td>2025 ✦</td><td>$18.7B</td><td>$11.4B</td><td>$6.6B</td><td class="red">$(4.9)B</td><td style="font-size:11px">S-1 filing ✓</td></tr>
+          <tr><td>Q1 2026</td><td>$4.69B</td><td>N/A</td><td>$1.13B</td><td>N/A</td><td style="font-size:11px;color:var(--muted)">S-1 filing ✓</td></tr>
+        </tbody>
+      </table>
+      <div class="callout blue"><p><strong>จุดสำคัญ:</strong> SpaceX consolidated ขาดทุน $(4.9)B แต่ Starlink segment กำไร op $4.4B, Adj EBITDA $7.2B ขาดทุนทั้งหมดมาจาก AI segment เท่านั้น ต้องแยกสองส่วนนี้ออกจากกันก่อนประเมิน</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">04</div><div class="section-h2">Know their Boss</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="boss-card">
+        <div class="boss-left">
+          <div class="boss-name">Elon Musk</div>
+          <div class="boss-title">CEO · CTO · Chairman</div>
+          <div class="boss-fact"><span class="label">เกิด</span><span>28 มิถุนายน 1971, Pretoria, SA</span></div>
+          <div class="boss-fact"><span class="label">การศึกษา</span><span>BS Physics + Econ · Penn / PhD Stanford — ออกหลัง 2 วัน</span></div>
+          <div class="boss-fact"><span class="label">ก่อน SpaceX</span><span>Zip2 ($307M) → PayPal ($1.5B)</span></div>
+          <div class="boss-fact"><span class="label">CEO ตั้งแต่</span><span>2002 (founding day)</span></div>
+          <div class="boss-fact"><span class="label">Voting power</span><span>~85% ผ่าน Class B (10 votes/share)</span></div>
+          <div class="boss-fact"><span class="label">Equity</span><span>~42% ownership</span></div>
+        </div>
+        <div class="boss-right">
+          <p>Musk คือ founder, CEO, CTO, และ Chairman ในคนเดียว — ไม่มีใครใน board ที่ override เขาได้ การตัดสินใจทุกอย่างเกี่ยวกับ SpaceX เป็นการตัดสินใจของ Musk คนเดียว ทั้ง technical, strategy, และ capital allocation</p>
+          <p style="margin-top:12px">สิ่งที่เขาสร้าง: เปลี่ยนอุตสาหกรรมที่รัฐบาลผูกขาดมา 60 ปีให้กลายเป็น commercial market ผ่าน reusability ทำให้ต้นทุน launch ลดลง 10 เท่า และสร้าง Starlink ที่เป็น ISP ที่ไม่ต้องใช้สายแลน ความเสี่ยงหลัก: ยังรัน Tesla, X, Neuralink, The Boring Company พร้อมกัน และ autocratic decision-making บางครั้งทำให้ทิศทางเปลี่ยนอย่างกะทันหัน</p>
+        </div>
+      </div>
+      <div class="callout dark"><p><strong>Governance Risk — ต้องรู้ก่อนถือ:</strong> CEO + CTO + Chairman + 85% votes ในคนเดียว นักลงทุนไม่มีกลไกตรวจสอบ Musk อย่างมีนัยสำคัญ รวมถึง conflict of interest ระหว่าง SpaceX (govt contracts) กับบทบาทการเมืองของ Musk</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">05</div><div class="section-h2">What do they Actually Do?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="seg-grid">
+        <div class="seg-card starlink">
+          <div class="seg-label" style="color:var(--sx-blue)">🛰 Connectivity · 61%</div>
+          <div class="seg-rev">$11.4B</div>
+          <div class="seg-margin profit">Op Income: $4.4B · 38% margin</div>
+          <div class="seg-desc">Starlink satellite broadband — 6,000+ ดาวเทียม LEO ให้ internet ทั่วโลก residential, maritime, aviation, Starshield (military)</div>
+        </div>
+        <div class="seg-card space">
+          <div class="seg-label" style="color:var(--sx-silver)">🚀 Space · 22%</div>
+          <div class="seg-rev">$4.1B</div>
+          <div class="seg-margin loss">Op Loss: $(657)M · Heavy R&D</div>
+          <div class="seg-desc">Commercial launch (Falcon 9/Heavy), NASA crew transport, Dragon cargo, DoD/NRO classified payloads, Starship development</div>
+        </div>
+        <div class="seg-card ai">
+          <div class="seg-label" style="color:var(--sx-navy)">🤖 AI · 17%</div>
+          <div class="seg-rev">$3.2B</div>
+          <div class="seg-margin loss">Op Loss: $(6.4)B · Aggressive invest</div>
+          <div class="seg-desc">xAI (Grok LLM) + X (social, 300M+ users) รายได้จาก X subscriptions, advertising, Grok API — ยัง early monetization</div>
+        </div>
+      </div>
+      <div class="callout blue"><p><strong>Starlink คือธุรกิจที่ซ่อนอยู่:</strong> ก่อน IPO ทุกคนรู้จัก SpaceX ว่าเป็นบริษัทจรวด แต่จรวด (Space) ทำรายได้แค่ 22% และขาดทุน ส่วน Starlink ทำ $11.4B revenue และ $4.4B operating profit — นี่คือ ISP ที่ไม่มีใครแข่งได้ด้วยต้นทุนเดิม</p></div>
+      <div class="callout dark"><p><strong>xAI + X — The Big Bet:</strong> Musk เชื่อว่า AI + social data = competitive advantage ที่ OpenAI ทำไม่ได้ Grok ได้ real-time X data เป็น training data ที่ GPT ไม่มี แต่ตอนนี้ burn rate ทำให้ consolidated ขาดทุน ถ้า Grok ไม่ win enterprise ใน 2-3 ปี — นี่คือ liability</p></div>
+      <div class="callout silver"><p><strong>Starship — Option Value:</strong> จรวดที่ใหญ่ที่สุดในประวัติศาสตร์ ถ้า fully reusable ต้นทุนลดลงอีก 10 เท่าจาก Falcon 9 เปิด market ใหม่ทั้งหมด: Mars, Moon, point-to-point Earth ตอนนี้ยัง development แต่นี่คือ option value ที่ตลาด price ไว้ในราคาหุ้น</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">06</div><div class="section-h2">How they Make Money</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="revenue-breakdown">
+        <h3>รายได้ FY2025 — $18.7 พันล้าน</h3>
+        <div class="rev-item">
+          <div class="rev-header"><div class="rev-name">🛰️ Connectivity (Starlink)</div><div class="rev-numbers"><strong>$11.4B</strong> · 61%</div></div>
+          <div class="rev-bar-bg"><div class="rev-bar-fill bar-starlink" style="width:61%"></div></div>
+          <div class="rev-note">Subscription revenue — residential ($120-250/mo), maritime, aviation, enterprise, Starshield (military)</div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-header"><div class="rev-name">🚀 Space</div><div class="rev-numbers"><strong>$4.1B</strong> · 22%</div></div>
+          <div class="rev-bar-bg"><div class="rev-bar-fill bar-space" style="width:22%"></div></div>
+          <div class="rev-note">NASA/DoD contracts, commercial launches ($70-80M/Falcon 9 flight), Dragon cargo missions</div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-header"><div class="rev-name">🤖 AI (xAI + X)</div><div class="rev-numbers"><strong>$3.2B</strong> · 17%</div></div>
+          <div class="rev-bar-bg"><div class="rev-bar-fill bar-ai" style="width:17%"></div></div>
+          <div class="rev-note">X Premium subscriptions, advertising (recovering), Grok API — early-stage monetization</div>
+        </div>
+      </div>
+      <p><strong>Starlink Monetization Engine:</strong> subscription model คล้าย Netflix แต่ infrastructure ไม่ต้องพึ่ง last-mile telco residential จ่าย $120-250/เดือน, maritime/aviation tier สูงกว่า ราคา terminal ลดลงทุกปีจาก economies of scale</p>
+      <p><strong>Space Revenue:</strong> Falcon 9 ทำ ~90-100 missions/ปี ราคา $70-80M/flight เป็น "airline ที่ตั๋วแพงที่สุดในโลก" แต่ถูกกว่า competitor 10 เท่า เพราะ booster reusability</p>
+    </div>
+  </section>
+
+  <section class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">07</div><div class="section-h2">How they Compound</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout blue"><p><strong>Starlink Constellation Moat:</strong> SpaceX ส่งดาวเทียมด้วย Falcon 9 ที่ถูกกว่าคู่แข่ง 10 เท่า — Starlink deploy constellation ในราคาที่ไม่มีใครทำตามได้ใน timeline เดียวกัน OneWeb, Amazon Kuiper ล้วนมีต้นทุน launch สูงกว่า Starlink เองหลายเท่า</p></div>
+      <div class="callout green"><p><strong>Subscriber Flywheel:</strong> subscriber เพิ่ม → revenue เพิ่ม → ส่งดาวเทียมได้มากขึ้น → coverage ดีขึ้น → ดึง subscriber ใหม่ → ต้นทุนต่อ user ลดลง Subscriber โตจาก 2.3M (2023) → 10.3M (Q1 2026) ใน 3 ปี ยังอยู่ใน early penetration</p></div>
+      <div class="callout dark"><p><strong>Reusability Cost Curve:</strong> ทุกครั้งที่ Falcon 9 booster บิน ต้นทุนต่อ kg ลงอวกาศลดลง บาง booster บินแล้ว 20+ ครั้ง ถ้า Starship fully reusable — cost curve นี้จะ step down ครั้งใหญ่อีกครั้ง</p></div>
+      <p><strong>Grok + X Data Moat:</strong> Grok ได้ real-time Twitter/X data เป็น training data ที่ OpenAI ไม่มี ถ้า AI market ต้องการ real-time social intelligence — Grok มี structural advantage ที่ยากจะ replicate</p>
+      <p><strong>Government Relationship Moat:</strong> SpaceX เป็น single source for NASA crew transport และ DoD classified payloads สัญญาเหล่านี้ให้ทั้ง revenue, legitimacy, และ barrier to entry สำหรับคู่แข่งรายใหม่</p>
+    </div>
+  </section>
+
+  <section class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">08</div><div class="section-h2">Current Situation &amp; Positioning</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="sit-item">
+        <div class="sit-tag tag-up">📈 Momentum</div>
+        <h4>Starlink กำไรแล้ว — เร็วกว่าคาด</h4>
+        <p>Starlink Adj EBITDA ทะลุ $7.2B ในปี 2025 Q1 2026 ทำ op profit $1.2B ในไตรมาสเดียว subscriber 10.3M กำลังโตต่อเนื่องด้วย maritime, aviation, Starshield tiers ที่ ARPU สูงกว่า residential</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-up">📈 Momentum</div>
+        <h4>Starship — Game Changer กำลังจะมา</h4>
+        <p>ผ่าน orbital test สำเร็จในปี 2025 กำลัง ramp ขึ้นสู่ commercial operation ถ้า fully reusable — ลดต้นทุน launch ลงอีก 10 เท่าจาก Falcon 9 เปิดตลาดใหม่ทั้งหมด</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-watch">👁 จับตา</div>
+        <h4>Lock-up Expiry 8 ธันวาคม 2026</h4>
+        <p>IPO เพิ่งเกิดมิถุนายน 2026 ล็อคอัป insider shares หมดอายุ 8 ธันวาคม 2026 — 10 วันจากนี้ อาจมี selling pressure ระยะสั้น อาจเป็น better entry point</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-watch">👁 จับตา</div>
+        <h4>AI Segment Burn — $6.4B/ปี ยังไม่ลดลง</h4>
+        <p>ถ้า Grok ไม่ win significant enterprise market share ใน 2-3 ปี — AI segment จะกลายเป็น black hole ที่ Starlink ต้องส่งเงินไปเรื่อยๆ</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-risk">⚠️ Risk</div>
+        <h4>Musk Political Concentration Risk</h4>
+        <p>Musk มีบทบาทการเมืองสูงมากใน rัฐบาล Trump — conflict of interest กับสัญญา DoD/NASA ที่ SpaceX พึ่งพา ยังรัน Tesla, X, Neuralink, The Boring Company พร้อมกัน single point of failure</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">09</div><div class="section-h2">Peers and Competitors</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="comp-block">
+        <div class="comp-header"><div style="font-size:24px">🚀</div><div><div class="comp-segment">Commercial Launch</div><div class="comp-pos">Dominant — 60-70% global share</div></div></div>
+        <div class="comp-player self"><div class="comp-name">SpaceX / Falcon 9</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:65%;background:var(--sx-blue)"></div></div><div class="comp-detail">90-100 flights/ปี · $67-80M/flight · 300+ booster landings · monopoly ใน crewed US missions · ถูกกว่าคู่แข่ง 10 เท่า</div></div>
+        <div class="comp-player"><div class="comp-name">United Launch Alliance (ULA)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:10%;background:#666"></div></div><div class="comp-detail">Vulcan rocket เพิ่งเข้า service · ราคาสูงกว่ามาก · ยังได้ DoD classified missions บางส่วน</div></div>
+        <div class="comp-player"><div class="comp-name">Rocket Lab (RKLB)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:5%;background:#ff4040"></div></div><div class="comp-detail">Small satellite niche · Neutron medium rocket ในพัฒนา · ยังเล็กเกินที่จะแข่ง Falcon 9</div></div>
+        <div class="comp-verdict blue">SpaceX ครองตลาด launch อย่างสมบูรณ์ Starship จะทำให้ gap กว้างขึ้นอีก</div>
+      </div>
+      <div class="comp-block">
+        <div class="comp-header"><div style="font-size:24px">🛰️</div><div><div class="comp-segment">LEO Satellite Broadband</div><div class="comp-pos">First Mover — ล้ำหน้าคู่แข่ง 3-5 ปี</div></div></div>
+        <div class="comp-player self"><div class="comp-name">Starlink</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:75%;background:var(--sx-blue)"></div></div><div class="comp-detail">6,000+ ดาวเทียม · 10.3M subscribers · $11.4B revenue · ครบทุก tier</div></div>
+        <div class="comp-player"><div class="comp-name">Amazon Kuiper</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:3%;background:#ff9900"></div></div><div class="comp-detail">$10B bet · เพิ่งเริ่ม deploy 2025 · commercial service 2026 · ต้นทุน launch สูงกว่า Starlink</div></div>
+        <div class="comp-player"><div class="comp-name">OneWeb / Eutelsat</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:5%;background:#0066cc"></div></div><div class="comp-detail">ล้มละลายแล้วฟื้น · focus B2B/government · subscriber น้อยกว่ามาก</div></div>
+        <div class="comp-verdict blue">Starlink มี first-mover advantage แข็งมาก การตามต้องใช้ทั้งเงินและเวลาที่ไม่มีใครมีพอ</div>
+      </div>
+      <div class="comp-block">
+        <div class="comp-header"><div style="font-size:24px">🤖</div><div><div class="comp-segment">AI / LLM</div><div class="comp-pos" style="color:#d97706">Challenger — ตาม OpenAI/Anthropic</div></div></div>
+        <div class="comp-player self"><div class="comp-name">xAI / Grok</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:8%;background:var(--sx-navy)"></div></div><div class="comp-detail">Real-time X data เป็น differentiator · Grok 3 benchmark competitive แต่ enterprise adoption ยังน้อยกว่า OpenAI มาก</div></div>
+        <div class="comp-player"><div class="comp-name">OpenAI (ChatGPT)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:50%;background:#74aa9c"></div></div><div class="comp-detail">ผู้นำตลาด · 200M+ users · enterprise แข็งมาก · Microsoft/Azure distribution</div></div>
+        <div class="comp-player"><div class="comp-name">Anthropic (ANT)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:15%;background:#c5a572"></div></div><div class="comp-detail">IPO พฤศจิกายน 2026 · Claude แข็งใน enterprise safety · Amazon/AWS backing</div></div>
+        <div class="comp-verdict yellow">Grok มี unique advantage (real-time X data) แต่ยังตาม OpenAI และ Anthropic ในด้าน enterprise trust และ ecosystem</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">10</div><div class="section-h2">Their Seat in Jay's Universe</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="portfolio-card">
+        <div class="portfolio-card-header">
+          <div class="port-label">Shon's Assessment — Bucket Recommendation</div>
+          <h3>Core Portfolio (70%)</h3>
+          <p>Mission: Long-term compounding — own durable businesses positioned inside major global money-flow layers. Core is patient. Core does not chase. Core accepts volatility and focuses on business quality over short-term price movement.</p>
+        </div>
+        <div class="portfolio-card-body">
+          <p style="margin-bottom:20px">SPCX ผ่าน Core criteria <strong>ผ่าน Starlink</strong> — ไม่ใช่ผ่านทั้งบริษัท ต้องเข้าใจว่าการซื้อ SPCX คือการซื้อ Starlink พ่วงกับ Space + AI เป็น package deal</p>
+          <div class="core-traits">
+            <div class="core-trait"><div class="trait-icon">💰</div><div class="trait-name">Real Earnings — Starlink</div><div class="trait-desc">Op income $4.4B, Adj EBITDA $7.2B — ตัวเลขจริงจากธุรกิจจริง ไม่ใช่ promise</div></div>
+            <div class="core-trait"><div class="trait-icon">👑</div><div class="trait-name">Market Leadership ที่ Defensible</div><div class="trait-desc">60-70% commercial launch share · 75%+ LEO broadband share · ล้ำหน้าคู่แข่ง 3-5 ปีทั้งคู่</div></div>
+            <div class="core-trait"><div class="trait-icon">⚙️</div><div class="trait-name">Compounding Infrastructure</div><div class="trait-desc">Reusability cost curve + subscriber flywheel + constellation moat ที่ replicate ด้วยต้นทุนไม่ไหว</div></div>
+            <div class="core-trait"><div class="trait-icon">🌊</div><div class="trait-name">Major Money-Flow Layer</div><div class="trait-desc">Space transport infrastructure + global internet backbone = 2 critical layers ในบริษัทเดียว</div></div>
+          </div>
+          <div class="not-core" style="margin-top:16px">
+            <span class="not-tag">✗ ไม่ใช่ Wave — SPCX เป็นที่รู้จักดีแล้ว ไม่มี undiscovered re-rating</span>
+            <span class="not-tag">✗ ไม่ถือโดยไม่ monitor AI burn rate รายไตรมาส</span>
+          </div>
+          <div class="bucket-fit">
+            <h4>✅ Verdict: SPCX → Core — ด้วย 2 caveat ที่ต้องจำ</h4>
+            <p>SPCX เป็น Core เพราะ Starlink — business ที่มี real earnings ($4.4B op income), market leadership defend ได้ด้วย constellation moat, compounding mechanics ผ่าน subscriber flywheel และ reusability, และอยู่ใน critical infrastructure layer ของโลก <strong>Caveat 1:</strong> AI segment burn $6.4B/ปี — ถ้า Grok ไม่ win ใน 3 ปีข้างหน้า consolidated จะขาดทุนต่อเนื่อง <strong>Caveat 2:</strong> Musk governance concentration = single point of failure ที่ไม่มีกลไกลดความเสี่ยง ถือ Core แต่ตา monitor AI segment quarterly Lock-up expiry 8 ธันวาคม 2026 อาจสร้าง better entry</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="doc-footer">
+  <div class="container">
+    <p>EisenTower · Hall of Frames — SPCX / Space Exploration Technologies Corp.</p>
+    <p>Source: SpaceX S-1 Filing (May 2026) · Payload Space · Sacra · WSJ · Written November 28, 2026</p>
+    <p>For informational purposes only. Not investment advice.</p>
+    <div class="sx-dot">
+      <span style="background:var(--sx-black)"></span>
+      <span style="background:var(--sx-blue)"></span>
+      <span style="background:var(--sx-navy)"></span>
+      <span style="background:var(--sx-silver)"></span>
+    </div>
+  </div>
+</footer>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  function toggleSection(h){
+    const c = h.nextElementSibling;
+    const isCollapsed = c.classList.contains('collapsed');
+    h.classList.toggle('collapsed', !isCollapsed);
+    c.classList.toggle('collapsed', !isCollapsed);
+  }
+  const btn = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => btn.classList.toggle('visible', scrollY > 300));
+  document.querySelectorAll('.toc-inner a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+</script>
+</body>
+</html>

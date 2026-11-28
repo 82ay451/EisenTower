@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITM — SiTime | EisenTower Hall of Frames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sitm-purple: #5b21b6;
+      --sitm-blue: #1e40af;
+      --sitm-indigo: #312e81;
+      --sitm-light: #ede9fe;
+      --text: #1a1a2e;
+      --bg: #f5f4fc;
+      --surface: #ffffff;
+      --border: #ddd8f5;
+      --muted: #6b6888;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+    .doc-header { background: var(--surface); padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .label-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+    .doc-header h1 { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+    .t-s { color: var(--sitm-purple); }
+    .t-i { color: var(--sitm-blue); }
+    .t-t { color: var(--sitm-indigo); }
+    .t-m { color: #7c3aed; }
+    .doc-subtitle { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .gradient-bar { height: 4px; display: flex; margin-top: 28px; }
+    .gradient-bar span { flex: 1; }
+    .toc { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .toc-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+    .toc-inner a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; margin: 6px 0; border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); background: var(--bg); border: 1.5px solid var(--border); transition: all .2s; }
+    .toc-inner a:hover { background: var(--sitm-purple); color: white; border-color: var(--sitm-purple); }
+    .doc-body { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 24px; overflow: hidden; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; user-select: none; transition: background .15s; }
+    .section-header:hover { background: #f0eefb; }
+    .section-header-left { display: flex; align-items: center; gap: 16px; }
+    .section-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--sitm-purple); background: var(--sitm-light); padding: 3px 8px; border-radius: 6px; }
+    .section-h2 { font-size: 16px; font-weight: 700; }
+    .toggle-icon { font-size: 22px; color: var(--muted); transition: transform .25s; }
+    .section-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+    .section-content { padding: 0 24px 28px; }
+    .section-content.collapsed { display: none; }
+    .section-content p { margin-bottom: 14px; color: #2d2748; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .stat-card.pu { background: var(--sitm-light); border-color: #c4b5fd; }
+    .stat-card.green { background: #e6f7ee; border-color: #a3d9b8; }
+    .stat-card.red { background: #fdecea; border-color: #f5b8b1; }
+    .stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .timeline { border-left: 2px solid var(--border); margin: 20px 0 8px 8px; }
+    .tl-item { position: relative; padding: 0 0 24px 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--sitm-purple); border: 2px solid var(--surface); }
+    .tl-year { font-size: 11px; font-weight: 700; color: var(--sitm-purple); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .tl-text { font-size: 14px; color: #2d2748; line-height: 1.6; }
+    .callout { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid; }
+    .callout.pu { background: var(--sitm-light); border-color: var(--sitm-purple); }
+    .callout.green { background: #e6f7ee; border-color: #38a169; }
+    .callout.warn { background: #fef8e8; border-color: #d4a017; }
+    .callout.dark { background: #e8e6f5; border-color: var(--sitm-indigo); }
+    .callout p { margin: 0; font-size: 14px; }
+    .boss-card { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    @media(max-width:600px){ .boss-card { grid-template-columns: 1fr; } }
+    .boss-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .boss-title { font-size: 12px; font-weight: 600; color: var(--sitm-purple); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .boss-fact { display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .boss-fact .label { font-weight: 600; color: var(--muted); min-width: 90px; }
+    .boss-right p { font-size: 14px; color: #2d2748; line-height: 1.65; }
+    .track-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+    .track-table th { background: var(--bg); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); padding: 10px 12px; text-align: right; border-bottom: 2px solid var(--border); }
+    .track-table th:first-child { text-align: left; }
+    .track-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); color: #2d2748; }
+    .track-table td:first-child { text-align: left; font-weight: 600; }
+    .track-table tr.hl { background: var(--sitm-light); font-weight: 700; }
+    .track-table tr.hl td { color: var(--sitm-purple); }
+    .track-table td.red { color: #c53030; }
+    .track-table td.green { color: #276749; }
+    .sit-item { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
+    .sit-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .tag-up { background: #e6f7ee; color: #1a7a40; }
+    .tag-watch { background: #fef8e8; color: #8a6000; }
+    .tag-risk { background: #fdecea; color: #b91c1c; }
+    .sit-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .sit-item p { font-size: 14px; margin: 0; color: #2d2748; }
+    .comp-player { background: var(--bg); border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 8px; }
+    .comp-player.self { border-color: var(--sitm-purple); background: var(--sitm-light); }
+    .comp-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .comp-share-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+    .comp-bar-fill { height: 100%; border-radius: 3px; }
+    .comp-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .comp-verdict { font-size: 13px; padding: 10px 14px; border-radius: 6px; margin-top: 10px; background: var(--sitm-light); color: var(--sitm-indigo); }
+    .portfolio-card { border: 1.5px solid var(--sitm-purple); border-radius: 12px; overflow: hidden; margin-top: 8px; }
+    .portfolio-card-header { background: linear-gradient(135deg, var(--sitm-indigo) 0%, var(--sitm-purple) 100%); color: white; padding: 24px; }
+    .port-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+    .portfolio-card-header h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .portfolio-card-header p { font-size: 14px; opacity: .85; line-height: 1.6; }
+    .portfolio-card-body { padding: 24px; }
+    .bucket-fit { background: var(--sitm-light); border-radius: 8px; padding: 16px; }
+    .bucket-fit h4 { font-size: 14px; font-weight: 700; color: var(--sitm-indigo); margin-bottom: 8px; }
+    .bucket-fit p { font-size: 14px; color: #1e1b4b; margin: 0; line-height: 1.65; }
+    .doc-footer { background: var(--sitm-indigo); color: rgba(255,255,255,.6); padding: 28px 0; margin-top: 40px; font-size: 12px; text-align: center; }
+    .doc-footer p { line-height: 1.8; }
+    #back-to-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--sitm-purple); color: white; border: none; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .3s; display: flex; align-items: center; justify-content: center; }
+    #back-to-top.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<nav aria-label="Hall of Frames" style="padding:10px 16px;font:inherit">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font-size:13px"><span aria-hidden="true">&#8592;</span> Hall of Frames</a>
+</nav>
+<div class="doc-header">
+  <div class="container">
+    <div class="label-tag">EisenTower · Hall of Frames</div>
+    <h1><span class="t-s">S</span><span class="t-i">I</span><span class="t-t">T</span><span class="t-m">M</span> — SiTime</h1>
+    <div class="doc-subtitle">Understanding SiTime Corporation — The Silicon Timing Revolution</div>
+    <div class="doc-meta">
+      <span>📅 Written November 28, 2026</span>
+      <span>📊 Nasdaq: SITM</span>
+      <span>⏱ Founded 2005 · IPO November 2019</span>
+    </div>
+    <div class="gradient-bar">
+      <span style="background:var(--sitm-purple)"></span>
+      <span style="background:var(--sitm-blue)"></span>
+      <span style="background:var(--sitm-indigo)"></span>
+      <span style="background:#7c3aed"></span>
+    </div>
+  </div>
+</div>
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
+    <a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a>
+    <a href="#s9">9</a><a href="#s10">10</a>
+  </div>
+</nav>
+<div class="doc-body">
+
+  <section class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">01</div><div class="section-h2">Who are they?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>SiTime คือ <strong>the Precision Timing company</strong> — บริษัท fabless semiconductor ที่สร้างชิป timing ด้วยเทคโนโลยี MEMS (Micro-Electromechanical Systems) บนซิลิคอน เพื่อแทนที่ quartz crystal oscillator แบบดั้งเดิมที่ใช้มา 100 ปี</p>
+      <p>ทุกอุปกรณ์อิเล็กทรอนิกส์ต้องการ "นาฬิกา" ที่บอก timing สัญญาณ — เดิมทำด้วย quartz crystal SiTime ทำสิ่งเดิมนั้นด้วยซิลิคอน MEMS ที่เล็กกว่า, เสถียรกว่า, และทนสภาพแวดล้อมได้ดีกว่า AI data center ทำให้ความต้องการ timing solutions ระดับ precision พุ่งขึ้น 2-4x ต่อระบบ</p>
+      <div class="stat-grid">
+        <div class="stat-card pu"><div class="stat-label">Q3 2026 Revenue</div><div class="stat-value">$298.7M</div><div class="stat-sub">+257% YoY จาก $83.6M</div></div>
+        <div class="stat-card green"><div class="stat-label">Q3 Non-GAAP GM</div><div class="stat-value">70.7%</div><div class="stat-sub">GAAP GM 51.6% (Renesas mix)</div></div>
+        <div class="stat-card green"><div class="stat-label">Q3 GAAP Net Income</div><div class="stat-value">$4.4M</div><div class="stat-sub">$0.14/diluted share</div></div>
+        <div class="stat-card pu"><div class="stat-label">Annualized Run Rate</div><div class="stat-value">$1B+</div><div class="stat-sub">Exit Q3 2026</div></div>
+        <div class="stat-card pu"><div class="stat-label">Q1 2026 Revenue</div><div class="stat-value">$113.6M</div><div class="stat-sub">+88.3% YoY</div></div>
+        <div class="stat-card pu"><div class="stat-label">Q2 2026 Revenue</div><div class="stat-value">$157.4M</div><div class="stat-sub">+127% YoY</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">02</div><div class="section-h2">Journey</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2005</div><div class="tl-text"><strong>ก่อตั้ง SiTime</strong> — Santa Clara, California โดยนักวิจัย Marcus Lutz และ Aaron Partridge เริ่มต้นด้วย vision ที่จะแทนที่ quartz crystal ด้วยซิลิคอน MEMS</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2007</div><div class="tl-text"><strong>Rajesh Vashist เข้ารับตำแหน่ง CEO</strong> — นำทีม MEMS technology กับ semiconductor manufacturing expertise มารวมกัน สร้าง breakthrough ในวงการ timing</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">พฤศจิกายน 2019</div><div class="tl-text"><strong>IPO บน Nasdaq</strong> — เข้าตลาดในฐานะ "only pure-play silicon timing company" ตลาด timing ยังเป็น niche ที่ไม่เป็นที่รู้จัก</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022–2024</div><div class="tl-text"><strong>ช่วงยากจาก semiconductor downturn</strong> — ตลาด end-consumer ชะลอ inventory correction กดดัน revenue ทำให้ถือโอกาสพัฒนา product สำหรับ infrastructure market</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1 กรกฎาคม 2026</div><div class="tl-text"><strong>ซื้อ Renesas Timing Business</strong> — เพิ่ม 550+ clocking products ทำให้ portfolio ครอบคลุมมากขึ้น Renesas acquisition ทำให้ Q3 2026 revenue พุ่งขึ้นอย่างมีนัยสำคัญ</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Q3 2026</div><div class="tl-text"><strong>$298.7M — ทะลุ $1B ARR</strong> — CEO ประกาศว่า XPU-based inference systems ต้องการ timing content 2-4x ต่อระบบ AI เปลี่ยน demand structure ของ timing market ถาวร</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">03</div><div class="section-h2">Track Record</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <table class="track-table">
+        <thead><tr><th>Period</th><th>Revenue</th><th>YoY</th><th>Non-GAAP GM</th><th>Net Income</th></tr></thead>
+        <tbody>
+          <tr><td>Q3 2025</td><td>$83.6M</td><td>Base</td><td>~68%</td><td class="red">ขาดทุน</td></tr>
+          <tr><td>Q1 2026</td><td>$113.6M</td><td class="green">+88%</td><td>~63%</td><td class="red">$(5.2)M GAAP</td></tr>
+          <tr><td>Q2 2026</td><td>$157.4M</td><td class="green">+127%</td><td>67.1%</td><td>Improving</td></tr>
+          <tr class="hl"><td>Q3 2026 ✦</td><td>$298.7M</td><td class="green">+257%</td><td>70.7%</td><td class="green">$4.4M ✓</td></tr>
+          <tr><td>ARR Exit Q3</td><td>$1B+</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><p>⚠️ Q2/Q3 2026 growth รวม Renesas timing business acquisition (closed July 1, 2026) ทำให้ YoY comparison ไม่ apple-to-apple ตัวเลข organic growth ต่ำกว่านี้ แต่ trend ยังแข็งแกร่ง</p></div>
+      <div class="callout green"><p><strong>Inflection ชัด:</strong> Q3 2026 เป็นไตรมาสแรกที่ GAAP profitable $4.4M non-GAAP gross margin 70.7% แสดงว่า core MEMS business economics แข็งแกร่ง</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">04</div><div class="section-h2">Know their Boss</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="boss-card">
+        <div class="boss-left">
+          <div class="boss-name">Rajesh Vashist</div>
+          <div class="boss-title">Chairman · CEO · President</div>
+          <div class="boss-fact"><span class="label">CEO ตั้งแต่</span><span>กันยายน 2007 (~19 ปี)</span></div>
+          <div class="boss-fact"><span class="label">ก่อน SiTime</span><span>CEO · Ikanos Communications (1999–2006) fabless semiconductor</span></div>
+          <div class="boss-fact"><span class="label">ประสบการณ์</span><span>Semiconductor 40+ ปี</span></div>
+          <div class="boss-fact"><span class="label">IPO</span><span>นำ SiTime เข้าตลาด November 2019</span></div>
+        </div>
+        <div class="boss-right">
+          <p>Vashist เป็น CEO แบบ operator ที่มีความลึกใน semiconductor industry 40+ ปี เขาไม่ใช่ founder แต่เป็นคนที่ build บริษัทจาก research lab ไปเป็น public company และขยาย market จาก niche ไปสู่ AI data center infrastructure</p>
+          <p style="margin-top:12px">สิ่งที่เขาทำได้ดี: identify ว่า silicon timing จะ win over quartz ใน precision applications และ pivot บริษัทเข้าสู่ AI infrastructure ก่อนคู่แข่งจะเห็นโอกาส การ acquire Renesas timing business เป็นการเคลื่อนไหวเชิงกลยุทธ์ที่ทำให้ SiTime กระโดดขึ้นทันที</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">05</div><div class="section-h2">What do they Actually Do?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>SiTime ทำ <strong>ชิป timing</strong> — oscillator, clock, และ resonator ที่เป็น "หัวใจนาฬิกา" ของทุก electronic system ทดแทน quartz crystal ด้วย MEMS silicon</p>
+      <div class="callout pu"><p><strong>MEMS vs Quartz — ทำไม Silicon ชนะ:</strong> Quartz crystal เปราะ ทนอุณหภูมิสูงไม่ได้ ไม่ทน vibration ผลิตโดย 200+ manufacturers ทั่วโลก MEMS silicon: เสถียรกว่าในสภาพแวดล้อม harsh, เล็กกว่า, integrate เข้า SoC ได้ง่ายกว่า, และ programmable frequency</p></div>
+      <div class="callout pu"><p><strong>AI Demand Catalyst — 2-4x per System:</strong> XPU-based AI inference server (Nvidia H100/H200, AMD MI300) ต้องการ timing content มากกว่า traditional server 2-4 เท่าต่อระบบ เพราะ synchronization ระหว่าง compute nodes ต้องแม่นยำมาก นี่คือ secular demand tailwind ที่ไม่เกี่ยวกับ cycle</p></div>
+      <div class="callout dark"><p><strong>หลัง Renesas Acquisition:</strong> SiTime มี 550+ clocking products เพิ่มขึ้น ครอบคลุม timing สำหรับ 5G, automotive, industrial, และ AI data center ครบ ecosystem</p></div>
+      <p>ตลาด timing ทั้งหมดมีมูลค่า <strong>~$6B/ปี</strong> ถูกครองโดย quartz manufacturers มากกว่า 200 ราย SiTime กำลัง penetrate ตลาดนี้ด้วย silicon และ AI tailwind เป็น accelerator</p>
+    </div>
+  </section>
+
+  <section class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">06</div><div class="section-h2">How they Make Money</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>SiTime เป็น <strong>fabless semiconductor</strong> — ออกแบบชิป, ให้ TSMC หรือ foundry อื่นผลิต, ขายให้ OEM ที่ใส่ลงใน equipment ลูกค้า</p>
+      <div class="callout pu"><p><strong>Revenue Model:</strong> ขาย timing chips ให้ OEM ใน telecom infrastructure, AI data center, automotive, industrial — ราคาต่อชิปสูงกว่า quartz แต่มี value proposition ที่ justify ใน precision-critical application non-GAAP gross margin ~70% แสดงว่า IP value สูง</p></div>
+      <div class="callout green"><p><strong>CED Segment (Core Endpoint Devices):</strong> AI data center segment โต +202% YoY ใน Q3 2026 นี่คือ growth engine หลักในปัจจุบัน</p></div>
+      <p>Revenue ไม่ใช่ subscription — ขึ้นกับ volume ของชิปที่ OEM สั่งในแต่ละไตรมาส ทำให้มีความผันผวนตาม inventory cycle แต่ AI infrastructure demand มี secular tailwind ที่ reduce cyclicality ระยะยาว</p>
+    </div>
+  </section>
+
+  <section class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">07</div><div class="section-h2">How they Compound</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout pu"><p><strong>IP Moat:</strong> MEMS silicon timing technology มี patent และ manufacturing process IP ที่ build ขึ้นมา 20+ ปี quartz manufacturer ไม่สามารถเข้า silicon ได้ง่ายๆ เพราะต้องมี TSMC relationship และ MEMS process IP ที่ SiTime มี unique position</p></div>
+      <div class="callout green"><p><strong>AI Structural Uplift — Not Cyclical:</strong> XPU-based systems ต้องการ timing มากกว่า traditional servers 2-4x ถาวร ไม่ใช่ short-term spike ทุก AI server ที่ขึ้น line เป็น incremental demand ที่ไม่หายไป</p></div>
+      <div class="callout dark"><p><strong>Market Penetration Runway:</strong> Silicon timing ยังเป็น minority ใน $6B total timing market quartz ยังครองส่วนใหญ่ ทุก design win ใหม่ใน data center = recurring revenue ตาม product lifecycle หลายปี</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">08</div><div class="section-h2">Current Situation &amp; Positioning</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="sit-item"><div class="sit-tag tag-up">📈 Momentum</div><h4>AI Data Center Demand Inflecting</h4><p>Q3 2026 +257% YoY — CEO ยืนยันว่า AI infrastructure เป็น structural demand ไม่ใช่ แค่ short-term restocking ทุก hyperscaler ที่ deploy AI cluster = more timing chips</p></div>
+      <div class="sit-item"><div class="sit-tag tag-up">📈 Momentum</div><h4>GAAP Profitable ครั้งแรก Q3 2026</h4><p>$4.4M GAAP net income แสดงว่า scale กำลังทำงาน non-GAAP gross margin 70.7% ยืนยัน pricing power และ IP value</p></div>
+      <div class="sit-item"><div class="sit-tag tag-watch">👁 จับตา</div><h4>Renesas Integration Risk</h4><p>Acquisition ปิด July 2026 — ยังอยู่ใน integration phase มี execution risk ด้าน product portfolio rationalization, sales force alignment, และ customer overlap</p></div>
+      <div class="sit-item"><div class="sit-tag tag-risk">⚠️ Risk</div><h4>Semiconductor Cyclicality</h4><p>ก่อน AI tailwind SiTime มี inventory correction รุนแรงในปี 2022-2023 ถ้า AI capex ชะลอ — SiTime จะ feel it ก่อน end market เพราะ OEM จะ work off inventory ก่อน</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">09</div><div class="section-h2">Peers and Competitors</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="comp-player self"><div class="comp-name">SiTime (SITM) — MEMS Silicon Timing</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:35%;background:var(--sitm-purple)"></div></div><div class="comp-detail">Only pure-play silicon timing · AI data center focus · 70%+ non-GAAP GM · $1B+ ARR · Renesas portfolio เพิ่งรวม</div></div>
+      <div class="comp-player"><div class="comp-name">Murata / TXC / NDK (Quartz)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:40%;background:#666"></div></div><div class="comp-detail">ผู้ผลิต quartz crystal รายใหญ่ ถูกกว่าในงาน commodity แต่สู้ MEMS ใน precision/harsh environment ไม่ได้</div></div>
+      <div class="comp-player"><div class="comp-name">IDT (Renesas) / Texas Instruments</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:20%;background:#e77722"></div></div><div class="comp-detail">Broad-line semiconductor — timing เป็นแค่ส่วนเล็กๆ ของ portfolio ไม่ specialise เหมือน SiTime</div></div>
+      <div class="comp-verdict">SiTime เป็น clear leader ใน MEMS silicon timing — ไม่มีคู่แข่งโดยตรงที่ match ความลึกของ IP และ focus</div>
+    </div>
+  </section>
+
+  <section class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">10</div><div class="section-h2">Their Seat in Jay's Universe</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="portfolio-card">
+        <div class="portfolio-card-header">
+          <div class="port-label">Shon's Assessment — Bucket Recommendation</div>
+          <h3>Wave Portfolio (25%)</h3>
+          <p>Wave holds businesses with strong growth vectors, emerging moats, or re-rating catalysts that the market hasn't fully priced.</p>
+        </div>
+        <div class="portfolio-card-body">
+          <p style="margin-bottom:16px">SiTime เป็น niche semiconductor ที่มี IP moat แข็ง, AI tailwind ที่ structural, และ growth ที่ชัดเจน แต่ยังมี cyclicality risk และ scale ที่เล็กกว่า large-cap semiconductor ทำให้เหมาะกับ Wave มากกว่า Core</p>
+          <div class="bucket-fit">
+            <h4>📊 Verdict: SITM → Wave</h4>
+            <p>SiTime เป็น Wave เพราะ: (1) AI data center demand เป็น structural tailwind ที่ just beginning (2) MEMS silicon timing IP moat ที่ build มา 20 ปี defend ได้ (3) GAAP profitable ครั้งแรก Q3 2026 แสดง inflection (4) แต่ cyclicality semiconductor ยังมีอยู่ ถ้า AI capex หยุด SiTime จะ hurt (5) Renesas integration ยังไม่ proven ถ้า prove consistent profitability และ integration สำเร็จ — graduate เป็น Core ได้ในอนาคต</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="doc-footer">
+  <div class="container">
+    <p>EisenTower · Hall of Frames — SITM / SiTime Corporation</p>
+    <p>Source: SiTime Earnings Releases Q1-Q3 2026 · SemiWiki · Seeking Alpha · Written November 28, 2026</p>
+    <p>For informational purposes only. Not investment advice.</p>
+  </div>
+</footer>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  function toggleSection(h){ const c=h.nextElementSibling; const col=c.classList.contains('collapsed'); h.classList.toggle('collapsed',!col); c.classList.toggle('collapsed',!col); }
+  const btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',()=>btn.classList.toggle('visible',scrollY>300));
+  document.querySelectorAll('.toc-inner a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'});}));
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRDO — Credo Technology | EisenTower Hall of Frames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crdo-teal: #0d9488;
+      --crdo-dark: #134e4a;
+      --crdo-green: #15803d;
+      --crdo-light: #ccfbf1;
+      --text: #0f2922;
+      --bg: #f0fdf9;
+      --surface: #ffffff;
+      --border: #99f6e4;
+      --muted: #4a7c72;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+    .doc-header { background: var(--surface); padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .label-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+    .doc-header h1 { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+    .t-c { color: var(--crdo-teal); }
+    .t-r { color: var(--crdo-dark); }
+    .t-d { color: var(--crdo-green); }
+    .t-o { color: #0f766e; }
+    .doc-subtitle { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .gradient-bar { height: 4px; display: flex; margin-top: 28px; }
+    .gradient-bar span { flex: 1; }
+    .toc { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .toc-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+    .toc-inner a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; margin: 6px 0; border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); background: var(--bg); border: 1.5px solid var(--border); transition: all .2s; }
+    .toc-inner a:hover { background: var(--crdo-teal); color: white; border-color: var(--crdo-teal); }
+    .doc-body { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 24px; overflow: hidden; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; user-select: none; transition: background .15s; }
+    .section-header:hover { background: #e0fdf4; }
+    .section-header-left { display: flex; align-items: center; gap: 16px; }
+    .section-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--crdo-teal); background: var(--crdo-light); padding: 3px 8px; border-radius: 6px; }
+    .section-h2 { font-size: 16px; font-weight: 700; }
+    .toggle-icon { font-size: 22px; color: var(--muted); transition: transform .25s; }
+    .section-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+    .section-content { padding: 0 24px 28px; }
+    .section-content.collapsed { display: none; }
+    .section-content p { margin-bottom: 14px; color: #0f2922; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .stat-card.tl { background: var(--crdo-light); border-color: #5eead4; }
+    .stat-card.green { background: #e6f7ee; border-color: #a3d9b8; }
+    .stat-card.red { background: #fdecea; border-color: #f5b8b1; }
+    .stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .timeline { border-left: 2px solid var(--border); margin: 20px 0 8px 8px; }
+    .tl-item { position: relative; padding: 0 0 24px 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--crdo-teal); border: 2px solid var(--surface); }
+    .tl-year { font-size: 11px; font-weight: 700; color: var(--crdo-teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .tl-text { font-size: 14px; color: #0f2922; line-height: 1.6; }
+    .callout { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid; }
+    .callout.tl { background: var(--crdo-light); border-color: var(--crdo-teal); }
+    .callout.green { background: #e6f7ee; border-color: #38a169; }
+    .callout.warn { background: #fef8e8; border-color: #d4a017; }
+    .callout.dark { background: #d1fae5; border-color: var(--crdo-dark); }
+    .callout p { margin: 0; font-size: 14px; }
+    .boss-card { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    @media(max-width:600px){ .boss-card { grid-template-columns: 1fr; } }
+    .boss-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .boss-title { font-size: 12px; font-weight: 600; color: var(--crdo-teal); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .boss-fact { display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .boss-fact .label { font-weight: 600; color: var(--muted); min-width: 90px; }
+    .boss-right p { font-size: 14px; color: #0f2922; line-height: 1.65; }
+    .track-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+    .track-table th { background: var(--bg); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); padding: 10px 12px; text-align: right; border-bottom: 2px solid var(--border); }
+    .track-table th:first-child { text-align: left; }
+    .track-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); color: #0f2922; }
+    .track-table td:first-child { text-align: left; font-weight: 600; }
+    .track-table tr.hl { background: var(--crdo-light); font-weight: 700; }
+    .track-table tr.hl td { color: var(--crdo-dark); }
+    .track-table td.red { color: #c53030; }
+    .track-table td.green { color: #276749; }
+    .sit-item { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
+    .sit-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .tag-up { background: #e6f7ee; color: #1a7a40; }
+    .tag-watch { background: #fef8e8; color: #8a6000; }
+    .tag-risk { background: #fdecea; color: #b91c1c; }
+    .sit-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .sit-item p { font-size: 14px; margin: 0; color: #0f2922; }
+    .comp-player { background: var(--bg); border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 8px; }
+    .comp-player.self { border-color: var(--crdo-teal); background: var(--crdo-light); }
+    .comp-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .comp-share-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+    .comp-bar-fill { height: 100%; border-radius: 3px; }
+    .comp-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .comp-verdict { font-size: 13px; padding: 10px 14px; border-radius: 6px; margin-top: 10px; background: var(--crdo-light); color: var(--crdo-dark); }
+    .portfolio-card { border: 1.5px solid var(--crdo-teal); border-radius: 12px; overflow: hidden; margin-top: 8px; }
+    .portfolio-card-header { background: linear-gradient(135deg, var(--crdo-dark) 0%, var(--crdo-teal) 100%); color: white; padding: 24px; }
+    .port-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+    .portfolio-card-header h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .portfolio-card-header p { font-size: 14px; opacity: .85; line-height: 1.6; }
+    .portfolio-card-body { padding: 24px; }
+    .bucket-fit { background: var(--crdo-light); border-radius: 8px; padding: 16px; }
+    .bucket-fit h4 { font-size: 14px; font-weight: 700; color: var(--crdo-dark); margin-bottom: 8px; }
+    .bucket-fit p { font-size: 14px; color: #064e3b; margin: 0; line-height: 1.65; }
+    .doc-footer { background: var(--crdo-dark); color: rgba(255,255,255,.6); padding: 28px 0; margin-top: 40px; font-size: 12px; text-align: center; }
+    .doc-footer p { line-height: 1.8; }
+    #back-to-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--crdo-teal); color: white; border: none; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .3s; display: flex; align-items: center; justify-content: center; }
+    #back-to-top.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<nav aria-label="Hall of Frames" style="padding:10px 16px;font:inherit">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font-size:13px"><span aria-hidden="true">&#8592;</span> Hall of Frames</a>
+</nav>
+<div class="doc-header">
+  <div class="container">
+    <div class="label-tag">EisenTower · Hall of Frames</div>
+    <h1><span class="t-c">C</span><span class="t-r">R</span><span class="t-d">D</span><span class="t-o">O</span> — Credo Technology</h1>
+    <div class="doc-subtitle">Understanding Credo Technology Group — The AI Networking Connectivity Play</div>
+    <div class="doc-meta">
+      <span>📅 Written November 28, 2026</span>
+      <span>📊 Nasdaq: CRDO</span>
+      <span>🔌 FY ends May · IPO January 2022</span>
+    </div>
+    <div class="gradient-bar">
+      <span style="background:var(--crdo-teal)"></span>
+      <span style="background:var(--crdo-dark)"></span>
+      <span style="background:var(--crdo-green)"></span>
+      <span style="background:#0f766e"></span>
+    </div>
+  </div>
+</div>
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
+    <a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a>
+    <a href="#s9">9</a><a href="#s10">10</a>
+  </div>
+</nav>
+<div class="doc-body">
+
+  <section class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">01</div><div class="section-h2">Who are they?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>Credo Technology Group คือ fabless semiconductor ที่ทำ <strong>high-speed connectivity solutions</strong> สำหรับ AI data center networking — ชิปที่ทำให้ GPU clusters และ AI servers คุยกันได้เร็วและมีประสิทธิภาพ ถูกออกแบบมาสำหรับ hyperscale data center โดยเฉพาะ</p>
+      <p>ถ้า NVIDIA ทำสมองของ AI (GPU) และ Arista ทำระบบ network switching — Credo ทำ <strong>ท่อเชื่อม</strong> ระหว่างทุกอย่าง ด้วย Active Electrical Cables (AEC), Retimers, และ Optical solutions</p>
+      <div class="stat-grid">
+        <div class="stat-card tl"><div class="stat-label">FY2026 Revenue</div><div class="stat-value">$1.3B</div><div class="stat-sub">+206% YoY · FY ends May 2026</div></div>
+        <div class="stat-card tl"><div class="stat-label">Q4 FY2026 Revenue</div><div class="stat-value">$437M</div><div class="stat-sub">+157% YoY · +7.4% QoQ</div></div>
+        <div class="stat-card tl"><div class="stat-label">Q1 FY2026 Revenue</div><div class="stat-value">$223.1M</div><div class="stat-sub">+274% YoY · +31% QoQ</div></div>
+        <div class="stat-card green"><div class="stat-label">Q1 Non-GAAP Net Margin</div><div class="stat-value">44.1%</div><div class="stat-sub">World-class profitability</div></div>
+        <div class="stat-card tl"><div class="stat-label">FY2027 Guidance</div><div class="stat-value">>80%</div><div class="stat-sub">Revenue growth · Optical >$600M</div></div>
+        <div class="stat-card tl"><div class="stat-label">Customer Type</div><div class="stat-value">Hyperscale</div><div class="stat-sub">AWS, Microsoft, Google + neocloud</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">02</div><div class="section-h2">Journey</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2008</div><div class="tl-text"><strong>ก่อตั้ง Credo</strong> — San Jose, California โดย Bill Brennan (CEO) และทีม เริ่มต้นทำ high-speed SerDes (Serializer/Deserializer) technology สำหรับ data center networking</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">มกราคม 2022</div><div class="tl-text"><strong>IPO บน Nasdaq</strong> — เข้าตลาดในช่วง semiconductor bull market ที่ valuation สูง ตามมาด้วย market correction</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">FY2024–2025</div><div class="tl-text"><strong>AI Networking Demand จุดติด</strong> — hyperscaler เริ่มสั่ง Active Electrical Cables (AEC) จำนวนมาก สำหรับ GPU cluster interconnect revenue เริ่มโต accelerate</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">FY2026 (ended May 2026)</div><div class="tl-text"><strong>$1.3B — Triple Revenue</strong> — FY2026 revenue $1.3B, +206% จาก prior year Q4 FY2026 $437M เป็น record quarter นำโดย AEC และ retimer demand จาก hyperscaler</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">FY2027 Outlook</div><div class="tl-text"><strong>Optical Portfolio >$600M</strong> — Credo กำลัง ramp optical connectivity ซึ่งเป็น next wave หลัง AEC expected >80% revenue growth FY2027</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">03</div><div class="section-h2">Track Record</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <table class="track-table">
+        <thead><tr><th>Period</th><th>Revenue</th><th>YoY</th><th>Non-GAAP Net Margin</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 FY2025</td><td>~$59.7M</td><td>Base</td><td>Low</td><td style="font-size:11px;color:var(--muted)">Pre-AI ramp</td></tr>
+          <tr><td>Q1 FY2026</td><td>$223.1M</td><td class="green">+274%</td><td class="green">44.1%</td><td style="font-size:11px">AI ramp underway</td></tr>
+          <tr class="hl"><td>FY2026 ✦</td><td>$1.3B</td><td class="green">+206%</td><td class="green">~40%+</td><td style="font-size:11px">Full year record</td></tr>
+          <tr><td>Q4 FY2026</td><td>$437M</td><td class="green">+157%</td><td class="green">Strong</td><td style="font-size:11px">Latest quarter</td></tr>
+          <tr><td>FY2027E</td><td>>$2.3B est</td><td class="green">>80%</td><td>—</td><td style="font-size:11px;color:var(--muted)">Company guidance</td></tr>
+        </tbody>
+      </table>
+      <div class="callout green"><p><strong>44% Net Margin ที่ Semiconductor Startup:</strong> Non-GAAP net margin 44% ใน Q1 FY2026 แสดงว่า Credo มี pricing power และ IP value ที่สูงมาก สำหรับ fabless semiconductor นี่คือ best-in-class economics</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">04</div><div class="section-h2">Know their Boss</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="boss-card">
+        <div class="boss-left">
+          <div class="boss-name">Bill Brennan</div>
+          <div class="boss-title">CEO & President</div>
+          <div class="boss-fact"><span class="label">CEO ตั้งแต่</span><span>ก่อตั้ง 2008 (~18 ปี)</span></div>
+          <div class="boss-fact"><span class="label">พื้นหลัง</span><span>Semiconductor / high-speed SerDes</span></div>
+          <div class="boss-fact"><span class="label">สไตล์</span><span>Operator-focused, customer-first</span></div>
+        </div>
+        <div class="boss-right">
+          <p>Brennan เป็น founder-CEO ที่นำ Credo มา 18 ปี — นาน enough ที่จะผ่านทั้ง bust (2022-2023 semiconductor downturn) และ boom (2024-2026 AI supercycle) การที่เขา stay focused บน AI networking connectivity และไม่ pivot ออกไปทำอย่างอื่นเป็นสัญญาณของ discipline ที่ดี</p>
+          <p style="margin-top:12px">Credo ชนะ hyperscaler customers — AWS, Microsoft, Google ไม่ใช่สิ่งที่ทำได้ง่ายๆ ต้องมี engineering credibility สูงมาก นั่นสะท้อนถึงคุณภาพของทีม leadership</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">05</div><div class="section-h2">What do they Actually Do?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout tl"><p><strong>Active Electrical Cables (AEC) — ผลิตภัณฑ์หลัก:</strong> ใช้สำหรับเชื่อมต่อระหว่าง GPU, switch, และ server ใน AI data center ระยะสั้น-กลาง AEC ถูกกว่า optical fiber แต่มี performance ดีกว่า passive copper cable เป็น sweet spot ที่ hyperscaler ชอบ</p></div>
+      <div class="callout tl"><p><strong>Retimers — Growing Engine:</strong> ชิปที่ "ฟื้น" สัญญาณ high-speed ที่เสื่อมระหว่างการส่ง ทำให้ connections ยาวขึ้นได้โดยไม่สูญ bandwidth AI cluster ต้องการ retimer มากขึ้นเพราะ GPU ห่างกันมากขึ้นใน scale-out architecture</p></div>
+      <div class="callout dark"><p><strong>Optical Portfolio — Next Wave:</strong> กำลัง ramp ขึ้นในปี FY2027 เป้า >$600M revenue จาก optical connectivity สำหรับระยะไกลกว่าใน data center optical เป็น future-proof technology สำหรับ 400G/800G/1.6T speeds</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">06</div><div class="section-h2">How they Make Money</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>Credo เป็น <strong>fabless semiconductor</strong> — ออกแบบ connectivity chips, ให้ TSMC ผลิต, ขายให้ hyperscaler และ neocloud ที่ใช้ใน AI data center build-out</p>
+      <div class="callout tl"><p><strong>Revenue Mix ปัจจุบัน:</strong> AEC (Active Electrical Cables) = ผลิตภัณฑ์ใหญ่สุด, Retimers = growing fast, Optical = ramp stage กำลังเข้า ลูกค้าหลักคือ hyperscaler ระดับ AWS/Microsoft Azure/Google Cloud และ neocloud อย่าง CoreWeave</p></div>
+      <div class="callout green"><p><strong>Non-GAAP Net Margin 44%:</strong> สูงมากสำหรับ fabless semiconductor แสดงถึง IP value ที่แท้จริง customer ยอมจ่าย premium เพราะ Credo's chips solve real performance problems ที่ commodity solution ทำไม่ได้</p></div>
+      <p>Revenue ไม่ใช่ recurring subscription — ขึ้นกับ hyperscaler capex cycle แต่ AI infrastructure spend ของ hyperscaler top 4 ไม่ได้ชะลอ — เพิ่มขึ้นทุกปี ทำให้ demand base ของ Credo มี secular tailwind</p>
+    </div>
+  </section>
+
+  <section class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">07</div><div class="section-h2">How they Compound</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout tl"><p><strong>Hyperscaler Design-Win Lock-in:</strong> เมื่อ hyperscaler เลือก Credo AEC/retimer เข้า rack design — switching ออกยากมาก เพราะต้อง re-qualify ทุก component ใน data center specification นั่นหมายความว่า design win หนึ่งครั้ง = recurring revenue ตลอด generation</p></div>
+      <div class="callout green"><p><strong>AEC → Retimer → Optical Pipeline:</strong> ลูกค้าที่ใช้ AEC มักจะ upgrade เป็น retimer และ optical ใน next generation cluster Credo วาง product roadmap ที่ follow ลูกค้าไปตลอด lifecycle ทำให้ wallet share ต่อลูกค้าเพิ่มขึ้น</p></div>
+      <div class="callout dark"><p><strong>Optical — Secular Growth Driver:</strong> 400G→800G→1.6T speed requirement ทำให้ copper AEC ถึง limit optical เป็น future-of-data-center ใครเข้าก่อนมี first-mover advantage ใน qualification</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">08</div><div class="section-h2">Current Situation &amp; Positioning</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="sit-item"><div class="sit-tag tag-up">📈 Momentum</div><h4>FY2026 Triple Revenue — +206%</h4><p>$1.3B FY2026 จาก hyperscaler demand ที่ไม่หยุด guidance FY2027 >80% แสดงว่า management เชื่อว่า momentum จะต่อเนื่อง</p></div>
+      <div class="sit-item"><div class="sit-tag tag-up">📈 Momentum</div><h4>44% Net Margin — Pricing Power จริง</h4><p>Non-GAAP net margin 44% ใน fastest-growing quarter แสดงว่า Credo ไม่ได้ win ด้วยราคาถูก แต่ win ด้วย technology ที่ hyperscaler ต้องการ</p></div>
+      <div class="sit-item"><div class="sit-tag tag-watch">👁 จับตา</div><h4>Customer Concentration</h4><p>Revenue ส่วนใหญ่มาจาก hyperscaler ไม่กี่ราย ถ้า AWS หรือ Microsoft ชะลอ AI capex — Credo จะ feel it หนักมาก single-customer risk ที่ต้องติดตาม</p></div>
+      <div class="sit-item"><div class="sit-tag tag-watch">👁 จับตา</div><h4>หุ้นร่วงหลัง FY2026 Report</h4><p>แม้ revenue triple shares fell หลังประกาศ — ตลาดอาจมองว่า valuation ไปข้างหน้าแล้ว หรือมองว่า FY2027 growth จะชะลอ ต้องติดตามว่า re-rating จะมาจากอะไร</p></div>
+      <div class="sit-item"><div class="sit-tag tag-risk">⚠️ Risk</div><h4>Broadcom / Marvell Competition</h4><p>Broad-line semiconductor giant อย่าง Broadcom และ Marvell ก็มี connectivity product portfolio เมื่อ market ใหญ่พอ — giant เหล่านี้จะลงมาแข่งใน niche ที่ Credo ทำ</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">09</div><div class="section-h2">Peers and Competitors</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="comp-player self"><div class="comp-name">Credo Technology (CRDO)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:25%;background:var(--crdo-teal)"></div></div><div class="comp-detail">AEC leader · hyperscaler-focused · 44% non-GAAP net margin · optical ramp · $1.3B FY2026 · outpaces Broadcom in AI networking growth</div></div>
+      <div class="comp-player"><div class="comp-name">Broadcom (AVGO)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:50%;background:#cc0000"></div></div><div class="comp-detail">Broad-line giant · AI ASIC + networking · custom chip business · scale advantage · อาจลงมาแข่ง niche ใหม่เมื่อ market ใหญ่พอ</div></div>
+      <div class="comp-player"><div class="comp-name">Marvell Technology (MRVL)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:30%;background:#005288"></div></div><div class="comp-detail">AI networking + custom silicon · optical DSP strong · CloudStar program กับ hyperscaler · size ใหญ่กว่า Credo มาก</div></div>
+      <div class="comp-player"><div class="comp-name">Inphi (ซื้อโดย Marvell) / InfiniBand (ของ Nvidia)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:20%;background:#76b900)"></div></div><div class="comp-detail">InfiniBand เป็น standard ใน GPU cluster ทาง Nvidia อีก connectivity platform ที่แข่ง Credo ใน ecosystem</div></div>
+      <div class="comp-verdict">Credo ชนะด้วยความ focused และ IP depth ใน AEC/retimer — แต่ต้องระวัง giant เข้ามาแย่ง design win เมื่อ market พิสูจน์ตัวเองแล้ว</div>
+    </div>
+  </section>
+
+  <section class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">10</div><div class="section-h2">Their Seat in Jay's Universe</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="portfolio-card">
+        <div class="portfolio-card-header">
+          <div class="port-label">Shon's Assessment — Bucket Recommendation</div>
+          <h3>Wave Portfolio (25%)</h3>
+          <p>Wave holds businesses with strong growth vectors, emerging moats, or re-rating catalysts. Wave is not permanent — it graduates to Core when durable earnings are proven.</p>
+        </div>
+        <div class="portfolio-card-body">
+          <p style="margin-bottom:16px">Credo มี economics ที่ดีมาก (44% net margin), growth สูง (+206%), และ design-win moat กับ hyperscaler แต่ customer concentration และ semiconductor cyclicality ทำให้ยัง Wave อยู่</p>
+          <div class="bucket-fit">
+            <h4>📊 Verdict: CRDO → Wave — ใกล้ Core มากที่สุดในบรรดา 6 tickers ใหม่</h4>
+            <p>Credo เป็น Wave เพราะ: (1) Revenue ยังผันผวนตาม hyperscaler PO cycle (2) Customer concentration — ไม่กี่รายคิดเป็น majority ของ revenue (3) Broad-line giants อาจเข้ามาแข่ง อย่างไรก็ตาม 44% net margin + design-win lock-in + optical pipeline ทำให้ Core candidacy ชัดกว่า SITM ถ้า prove 3-4 ไตรมาสของ consistent profitable growth โดย organic (ไม่ใช่แค่ hyperscaler spending surge) — upgrade เป็น Core ได้ทันที</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="doc-footer">
+  <div class="container">
+    <p>EisenTower · Hall of Frames — CRDO / Credo Technology Group Holding Ltd.</p>
+    <p>Source: Credo Earnings Releases FY2026 · Yahoo Finance · Seeking Alpha · Written November 28, 2026</p>
+    <p>For informational purposes only. Not investment advice.</p>
+  </div>
+</footer>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  function toggleSection(h){ const c=h.nextElementSibling; const col=c.classList.contains('collapsed'); h.classList.toggle('collapsed',!col); c.classList.toggle('collapsed',!col); }
+  const btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',()=>btn.classList.toggle('visible',scrollY>300));
+  document.querySelectorAll('.toc-inner a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'});}));
+</script>
+</body>
+</html>

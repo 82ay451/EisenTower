@@ -159,14 +159,30 @@
       .toolbar { grid-template-columns: 1fr; }
       .count { text-align: left; }
     }
+    .tower-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--accent);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .tower-link:hover, .tower-link:focus-visible {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
   </style>
 </head>
 <body>
-<nav aria-label="EisenTower" style="padding:8px 16px;background:#172331;color:#fff">
-  <a style="color:inherit" href="../index.html">Back to EisenTower</a>
-</nav>
   <header>
     <div class="wrap">
+      <a class="tower-link" href="../index.html" aria-label="Back to EisenTower"><span aria-hidden="true">&#8592;</span> EisenTower</a>
       <h1>Hall of Frames</h1>
       <p class="sub">Hall of Frames company profile library. One ticker, one canonical company file.</p>
       <p class="source">Local and public page · Data source: EisenTower Hall of Frames folder</p>
@@ -176,12 +192,15 @@
   <main>
     <div class="toolbar">
       <input class="search" id="search" type="search" placeholder="Search ticker" aria-label="Search ticker">
-      <div class="count" id="count">26 tickers</div>
+      <div class="count" id="count">32 tickers</div>
     </div>
 
     <ul class="ticker-list" id="tickerList">
       <li class="ticker-row" data-ticker="ANET">
         <a class="ticker-link" href="ANET.html">ANET</a>
+      </li>
+      <li class="ticker-row" data-ticker="ANT">
+        <a class="ticker-link" href="ANT.html">ANT</a>
       </li>
       <li class="ticker-row" data-ticker="ASML" data-holding="true" data-portfolio="core">
         <a class="ticker-link holding core" href="ASML.html">ASML</a>
@@ -192,6 +211,9 @@
       <li class="ticker-row" data-ticker="COHR">
         <a class="ticker-link" href="COHR.html">COHR</a>
       </li>
+      <li class="ticker-row" data-ticker="CRDO">
+        <a class="ticker-link" href="CRDO.html">CRDO</a>
+      </li>
       <li class="ticker-row" data-ticker="CRWV" data-holding="true" data-portfolio="wave">
         <a class="ticker-link holding wave" href="CRWV.html">CRWV</a>
       </li>
@@ -200,6 +222,9 @@
       </li>
       <li class="ticker-row" data-ticker="EOSE" data-holding="true" data-portfolio="fwb">
         <a class="ticker-link holding fwb" href="EOSE.html">EOSE</a>
+      </li>
+      <li class="ticker-row" data-ticker="FPS">
+        <a class="ticker-link" href="FPS.html">FPS</a>
       </li>
       <li class="ticker-row" data-ticker="GH" data-holding="true" data-portfolio="fwb">
         <a class="ticker-link holding fwb" href="GH.html">GH</a>
@@ -249,14 +274,23 @@
       <li class="ticker-row" data-ticker="RKLB" data-holding="true" data-portfolio="wave">
         <a class="ticker-link holding wave" href="RKLB.html">RKLB</a>
       </li>
+      <li class="ticker-row" data-ticker="SITM">
+        <a class="ticker-link" href="SITM.html">SITM</a>
+      </li>
       <li class="ticker-row" data-ticker="SNPS" data-holding="true" data-portfolio="core">
         <a class="ticker-link holding core" href="SNPS.html">SNPS</a>
+      </li>
+      <li class="ticker-row" data-ticker="SPCX">
+        <a class="ticker-link" href="SPCX.html">SPCX</a>
       </li>
       <li class="ticker-row" data-ticker="TEL" data-holding="true" data-portfolio="wave">
         <a class="ticker-link holding wave" href="TEL.html">TEL</a>
       </li>
       <li class="ticker-row" data-ticker="TSM" data-holding="true" data-portfolio="core">
         <a class="ticker-link holding core" href="TSM.html">TSM</a>
+      </li>
+      <li class="ticker-row" data-ticker="UNH">
+        <a class="ticker-link" href="UNH.html">UNH</a>
       </li>
     </ul>
 

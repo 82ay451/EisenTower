@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANT — Anthropic | EisenTower Hall of Frames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ant-dark: #1c1208;
+      --ant-gold: #c5873a;
+      --ant-brown: #6b3f1a;
+      --ant-cream: #e8d5b0;
+      --text: #1c1208;
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --border: #e5ddd0;
+      --muted: #7a6a55;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+    .doc-header { background: var(--surface); padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .label-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+    .doc-header h1 { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+    .ticker-a { color: var(--ant-dark); }
+    .ticker-n { color: var(--ant-gold); }
+    .ticker-t { color: var(--ant-brown); }
+    .doc-subtitle { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .gradient-bar { height: 4px; display: flex; margin-top: 28px; }
+    .gradient-bar span { flex: 1; }
+    .toc { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .toc-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+    .toc-inner a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; margin: 6px 0; border-radius: 50%; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); background: var(--bg); border: 1.5px solid var(--border); transition: all .2s; }
+    .toc-inner a:hover { background: var(--ant-gold); color: white; border-color: var(--ant-gold); }
+    .doc-body { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 24px; overflow: hidden; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; user-select: none; transition: background .15s; }
+    .section-header:hover { background: #f7f3ec; }
+    .section-header-left { display: flex; align-items: center; gap: 16px; }
+    .section-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--ant-gold); background: #f5ead8; padding: 3px 8px; border-radius: 6px; }
+    .section-h2 { font-size: 16px; font-weight: 700; }
+    .toggle-icon { font-size: 22px; color: var(--muted); transition: transform .25s; }
+    .section-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+    .section-content { padding: 0 24px 28px; }
+    .section-content.collapsed { display: none; }
+    .section-content p { margin-bottom: 14px; color: #2d2010; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .stat-card.gold { background: #f5ead8; border-color: #d4b080; }
+    .stat-card.green { background: #e6f7ee; border-color: #a3d9b8; }
+    .stat-card.red { background: #fdecea; border-color: #f5b8b1; }
+    .stat-card.dark { background: #e8e0d5; border-color: #c0b090; }
+    .stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .timeline { border-left: 2px solid var(--border); margin: 20px 0 8px 8px; }
+    .tl-item { position: relative; padding: 0 0 24px 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--ant-gold); border: 2px solid var(--surface); }
+    .tl-year { font-size: 11px; font-weight: 700; color: var(--ant-gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .tl-text { font-size: 14px; color: #2d2010; line-height: 1.6; }
+    .callout { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid; }
+    .callout.gold { background: #f5ead8; border-color: var(--ant-gold); }
+    .callout.green { background: #e6f7ee; border-color: #38a169; }
+    .callout.red { background: #fdecea; border-color: #e53e3e; }
+    .callout.dark { background: #e8e0d5; border-color: var(--ant-brown); }
+    .callout.warn { background: #fef8e8; border-color: #d4a017; }
+    .callout p { margin: 0; font-size: 14px; }
+    .revenue-breakdown { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    .revenue-breakdown h3 { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .rev-item { margin-bottom: 16px; }
+    .rev-item:last-child { margin-bottom: 0; }
+    .rev-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .rev-name { font-size: 14px; font-weight: 600; }
+    .rev-numbers { font-size: 13px; color: var(--muted); }
+    .rev-bar-bg { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .rev-bar-fill { height: 100%; border-radius: 4px; }
+    .rev-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .boss-card { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+    @media(max-width:600px){ .boss-card { grid-template-columns: 1fr; } }
+    .boss-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .boss-title { font-size: 12px; font-weight: 600; color: var(--ant-gold); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+    .boss-fact { display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .boss-fact .label { font-weight: 600; color: var(--muted); min-width: 90px; }
+    .boss-right p { font-size: 14px; color: #2d2010; line-height: 1.65; }
+    .track-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+    .track-table th { background: var(--bg); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); padding: 10px 12px; text-align: right; border-bottom: 2px solid var(--border); }
+    .track-table th:first-child { text-align: left; }
+    .track-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); color: #2d2010; }
+    .track-table td:first-child { text-align: left; font-weight: 600; }
+    .track-table tr.highlight { background: #f5ead8; font-weight: 700; }
+    .track-table tr.highlight td { color: var(--ant-brown); }
+    .track-table td.red { color: #c53030; }
+    .track-table td.green { color: #276749; }
+    .sit-item { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
+    .sit-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .tag-up { background: #e6f7ee; color: #1a7a40; }
+    .tag-watch { background: #fef8e8; color: #8a6000; }
+    .tag-risk { background: #fdecea; color: #b91c1c; }
+    .sit-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .sit-item p { font-size: 14px; margin: 0; color: #2d2010; }
+    .comp-block { border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .comp-segment { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; }
+    .comp-pos { font-size: 12px; font-weight: 600; margin-top: 2px; color: var(--ant-gold); }
+    .comp-player { background: var(--bg); border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 8px; }
+    .comp-player.self { border-color: var(--ant-gold); background: #f5ead8; }
+    .comp-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .comp-share-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+    .comp-bar-fill { height: 100%; border-radius: 3px; }
+    .comp-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .comp-verdict { font-size: 13px; font-weight: 500; padding: 10px 14px; border-radius: 6px; line-height: 1.5; margin-top: 10px; background: #f5ead8; color: #6b3f1a; }
+    .portfolio-card { border: 1.5px solid var(--ant-gold); border-radius: 12px; overflow: hidden; margin-top: 8px; }
+    .portfolio-card-header { background: linear-gradient(135deg, var(--ant-dark) 0%, var(--ant-brown) 100%); color: white; padding: 24px; }
+    .port-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+    .portfolio-card-header h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .portfolio-card-header p { font-size: 14px; opacity: .85; line-height: 1.6; }
+    .portfolio-card-body { padding: 24px; }
+    .wave-traits { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+    .wave-trait { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .trait-icon { font-size: 20px; margin-bottom: 6px; }
+    .trait-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .trait-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .bucket-fit { background: #f5ead8; border-radius: 8px; padding: 16px; }
+    .bucket-fit h4 { font-size: 14px; font-weight: 700; color: var(--ant-brown); margin-bottom: 8px; }
+    .bucket-fit p { font-size: 14px; color: #4a2800; margin: 0; line-height: 1.65; }
+    .doc-footer { background: var(--ant-dark); color: rgba(255,255,255,.6); padding: 28px 0; margin-top: 40px; font-size: 12px; text-align: center; }
+    .doc-footer p { line-height: 1.8; }
+    .ant-dot { display: inline-flex; gap: 4px; margin-top: 12px; }
+    .ant-dot span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    #back-to-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--ant-gold); color: white; border: none; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .3s; box-shadow: 0 4px 12px rgba(197,135,58,.4); display: flex; align-items: center; justify-content: center; }
+    #back-to-top.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<nav aria-label="Hall of Frames" style="padding:10px 16px;font:inherit">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font-size:13px"><span aria-hidden="true">&#8592;</span> Hall of Frames</a>
+</nav>
+<div id="top"></div>
+<div class="doc-header">
+  <div class="container">
+    <div class="label-tag">EisenTower · Hall of Frames</div>
+    <h1><span class="ticker-a">A</span><span class="ticker-n">N</span><span class="ticker-t">T</span> — Anthropic</h1>
+    <div class="doc-subtitle">Understanding Anthropic PBC — The Safety-First AI Lab That Went Public</div>
+    <div class="doc-meta">
+      <span>📅 Written November 28, 2026</span>
+      <span>📊 Nasdaq: ANT</span>
+      <span>🤖 Founded 2021 · IPO November 19, 2026</span>
+    </div>
+    <div class="gradient-bar">
+      <span style="background:var(--ant-dark)"></span>
+      <span style="background:var(--ant-gold)"></span>
+      <span style="background:var(--ant-brown)"></span>
+      <span style="background:var(--ant-cream)"></span>
+    </div>
+  </div>
+</div>
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
+    <a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a>
+    <a href="#s9">9</a><a href="#s10">10</a>
+  </div>
+</nav>
+<div class="doc-body">
+
+  <section class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">01</div><div class="section-h2">Who are they?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>Anthropic คือ AI safety company ที่สร้าง Claude — AI assistant ที่ถูกออกแบบให้ <strong>"helpful, harmless, and honest"</strong> ก่อตั้งในปี 2021 โดยอดีตทีมของ OpenAI ที่ออกมาเพราะเชื่อว่า AI safety ต้องมาก่อน เข้าตลาด Nasdaq วันที่ 19 พฤศจิกายน 2026 ภายใต้ ticker ANT</p>
+      <p>Anthropic เป็น <strong>Public Benefit Corporation (PBC)</strong> — ไม่ใช่ corporation ปกติ โครงสร้างนี้ทำให้บริษัทมีหน้าที่ทางกฎหมายต่อ "public benefit" ไม่ใช่แค่ผู้ถือหุ้น นี่คือสิ่งที่แยก Anthropic ออกจาก OpenAI, Google, Meta ในโลก AI</p>
+      <div class="stat-grid">
+        <div class="stat-card gold"><div class="stat-label">Revenue 9M 2026</div><div class="stat-value">$33.2B</div><div class="stat-sub">+1,206% YoY · จาก S-1 ทางการ</div></div>
+        <div class="stat-card gold"><div class="stat-label">Q3 2026 Revenue</div><div class="stat-value">$17.0B</div><div class="stat-sub">จาก $1.4B Q3 2025 · 12x YoY</div></div>
+        <div class="stat-card dark"><div class="stat-label">ARR (Oct 2026)</div><div class="stat-value">$81B</div><div class="stat-sub">Annualized run rate · snapshot เท่านั้น</div></div>
+        <div class="stat-card gold"><div class="stat-label">IPO Price</div><div class="stat-value">$83</div><div class="stat-sub">Nasdaq · November 19, 2026</div></div>
+        <div class="stat-card dark"><div class="stat-label">IPO Valuation</div><div class="stat-value">~$1.5T</div><div class="stat-sub">Fully diluted at IPO price</div></div>
+        <div class="stat-card dark"><div class="stat-label">Pre-IPO Valuation</div><div class="stat-value">$965B</div><div class="stat-sub">Series H · May 2026 · $65B raised</div></div>
+      </div>
+      <div class="callout warn"><p>⚠️ <strong>หมายเหตุ data:</strong> Revenue figures จาก updated S-1 prospectus (October 2026) แต่ตัวเลขหลายอย่างเป็น preliminary/estimated จาก secondary sources ควร verify กับ filed 10-Q ก่อนใช้ในการตัดสินใจลงทุน</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">02</div><div class="section-h2">Journey</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2021</div><div class="tl-text"><strong>ก่อตั้ง Anthropic</strong> — Dario Amodei, Daniela Amodei และทีม 7 คนลาออกจาก OpenAI หลัง Dario อธิบายว่ามี "breakdown of trust" กับ leadership ของ OpenAI ที่เน้น product ก่อน safety ตั้งบริษัทที่ San Francisco ด้วย vision: AI ที่ปลอดภัยและมีประโยชน์ต่อมนุษยชาติ</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">มีนาคม 2023</div><div class="tl-text"><strong>Claude 1 — เปิดตัวสู่สาธารณะ</strong> — Claude ออกสู่ตลาดครั้งแรก เน้น safety และ helpfulness Google เข้าลงทุน $300M (10% stake ประมาณ) ให้ valuation $3B</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">กันยายน 2023</div><div class="tl-text"><strong>Amazon ลงทุน $4B</strong> — AWS เข้าเป็นพันธมิตรหลัก Claude วางบน AWS Bedrock เข้าถึง enterprise customer ทั่วโลก กำหนดทิศทาง enterprise AI ของ Anthropic</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">มีนาคม 2024</div><div class="tl-text"><strong>Claude 3 — ครั้งแรกที่ beat GPT-4</strong> — Claude 3 Opus ได้คะแนน benchmark หลายตัวสูงกว่า GPT-4 ครั้งแรกที่ Anthropic พิสูจน์ว่าแข่งขันได้ระดับ frontier ตลาด enterprise เริ่มจริงจัง</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">พฤษภาคม 2026</div><div class="tl-text"><strong>Series H — $65B ที่ valuation $965B</strong> — ระดมทุนครั้งสุดท้ายก่อน IPO ด้วย $65B round เตรียม IPO ไตรมาส 4</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">19 พฤศจิกายน 2026</div><div class="tl-text"><strong>ANT เข้า Nasdaq</strong> — IPO ที่ $83/หุ้น valuation ~$1.5T fully diluted เปิดการซื้อขายที่ $96.91 หนึ่งในการ IPO ที่ใหญ่ที่สุดในประวัติศาสตร์ AI sector</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">03</div><div class="section-h2">Track Record</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>Anthropic โตแบบ hypergrowth ที่หายากมากในประวัติศาสตร์ธุรกิจ — จาก $4.6B (FY2025) → $33.2B (9M 2026) ในปีเดียว growth นี้ขับเคลื่อนโดย enterprise adoption ของ Claude</p>
+      <table class="track-table">
+        <thead>
+          <tr><th>Period</th><th>Revenue</th><th>YoY Growth</th><th>Profitability</th><th>หมายเหตุ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FY2025</td><td>$4.6B</td><td>N/A</td><td class="red">ขาดทุน</td><td style="font-size:11px;color:var(--muted)">Pre-IPO estimate</td></tr>
+          <tr><td>Q1 2026</td><td>~$7.9B</td><td>N/A</td><td class="red">ขาดทุน</td><td style="font-size:11px;color:var(--muted)">Implied จาก 9M</td></tr>
+          <tr><td>Q2 2026</td><td>~$8.3B</td><td>N/A</td><td class="green">กำไรครั้งแรก ✓</td><td style="font-size:11px;color:var(--muted)">First profitable Q</td></tr>
+          <tr class="highlight"><td>Q3 2026 ✦</td><td>$17.0B</td><td>+1,114%</td><td class="red">$(23.3)B loss*</td><td style="font-size:11px">S-1 prospectus ✓</td></tr>
+          <tr><td>ARR Oct 2026</td><td>$81B (run-rate)</td><td>—</td><td>—</td><td style="font-size:11px;color:var(--muted)">Snapshot · ไม่ใช่ recognized revenue</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><p><strong>* Q3 net loss $(23.3)B</strong> — $21.9B เป็น non-cash charge จาก revaluing convertible notes ไม่ใช่ operating loss จริง operating cash flow เป็น positive $6.6B ต้องแยกสองส่วนนี้ออกจากกัน</p></div>
+      <div class="callout green"><p><strong>Inflection ชัดเจน:</strong> Q2 2026 เป็นไตรมาสแรกที่ Anthropic มีกำไร Q3 revenue โตขึ้นอีก 2x จาก Q2 นี่คือ business ที่ scale กำลังทำงาน</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">04</div><div class="section-h2">Know their Boss</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="boss-card">
+        <div class="boss-left">
+          <div class="boss-name">Dario Amodei</div>
+          <div class="boss-title">Co-Founder & CEO</div>
+          <div class="boss-fact"><span class="label">การศึกษา</span><span>PhD Biophysics · Princeton (Hertz Fellow) · Postdoc Stanford Medicine</span></div>
+          <div class="boss-fact"><span class="label">ก่อน Anthropic</span><span>VP Research · OpenAI (ออกปี 2021)</span></div>
+          <div class="boss-fact"><span class="label">CEO ตั้งแต่</span><span>กุมภาพันธ์ 2021 (founding day)</span></div>
+          <div class="boss-fact"><span class="label">สไตล์</span><span>เน้น research-first, safety-first, slow and careful</span></div>
+        </div>
+        <div class="boss-right">
+          <p>Dario มาจาก research background ไม่ใช่ product หรือ sales เขาออกจาก OpenAI เพราะเชื่อว่า safety ต้องมาก่อน monetization — นี่คือ DNA ที่ฝังอยู่ใน Anthropic ทั้งองค์กร</p>
+          <p style="margin-top:12px"><strong>Daniela Amodei</strong> (น้องสาว) ดำรงตำแหน่ง President และ Chair of Board — เธอดูแล research, engineering, product, governance, และ commercial side ทั้งหมด ทั้งสองคนเป็น core power ของ Anthropic ร่วมกัน ไม่มีคนใดคนหนึ่งคนเดียว</p>
+          <p style="margin-top:12px">ต่างจาก Musk (SpaceX) และ Altman (OpenAI) ที่เป็น public persona แรง Dario มีสไตล์ที่ quiet, methodical — เน้น technical credibility และ institutional trust มากกว่า public attention</p>
+        </div>
+      </div>
+      <div class="callout dark"><p><strong>Tom Brown (Co-Founder, Chief Compute Officer)</strong> — เป็น lead author ของ GPT-3 paper ที่ OpenAI ก่อนมา Anthropic นี่คือ research pedigree ที่หายาก ทีมระดับนี้ให้ความน่าเชื่อถือกับนักลงทุนสถาบัน</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">05</div><div class="section-h2">What do they Actually Do?</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <p>Anthropic ทำ <strong>frontier AI models</strong> — Claude family ที่ถูกออกแบบให้ compete กับ GPT-4o (OpenAI) และ Gemini (Google) ใน enterprise ต่อที่สำคัญ</p>
+      <div class="callout gold"><p><strong>Claude Family (ณ ปลาย 2026):</strong> Haiku (เร็ว/ถูก), Sonnet (balanced), Opus (frontier/แพง) — แต่ละตัว trade-off ระหว่าง speed, cost, และ capability Claude ถูกออกแบบให้ "safe by default" — มี Constitutional AI ที่ Anthropic พัฒนาขึ้นเองเป็น alignment method</p></div>
+      <div class="callout gold"><p><strong>Claude Code:</strong> AI coding assistant ที่กลายเป็น breakout product — ARR $2.5B+ ภายในไม่กี่เดือน developer adoption แรงมาก นี่คือ segment ที่เติบโตเร็วที่สุด</p></div>
+      <div class="callout dark"><p><strong>Constitutional AI (CAI):</strong> Anthropic's proprietary alignment method — แทนที่จะใช้คน label data ทั้งหมด ใช้ AI critique AI ตาม "constitution" ของ value ที่ defined ไว้ นี่คือ IP ที่แข่งขันได้ระยะยาว</p></div>
+      <p><strong>Distribution :</strong> Claude เข้าถึง enterprise ผ่าน 3 ช่องทาง — Anthropic API โดยตรง, AWS Bedrock (Amazon partnership), และ Google Cloud Vertex AI ทำให้ Anthropic ไม่ต้องสร้าง go-to-market ทั้งหมดเอง</p>
+    </div>
+  </section>
+
+  <section class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">06</div><div class="section-h2">How they Make Money</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="revenue-breakdown">
+        <h3>Revenue Mix (9M 2026 — $33.2B)</h3>
+        <div class="rev-item">
+          <div class="rev-header"><div class="rev-name">🔌 Consumption-Based API</div><div class="rev-numbers"><strong>~$26.2B</strong> · 79%</div></div>
+          <div class="rev-bar-bg"><div class="rev-bar-fill" style="width:79%;background:var(--ant-gold)"></div></div>
+          <div class="rev-note">Pay-per-token — developer และ enterprise จ่ายตาม input/output tokens ที่ใช้ Haiku: $1/$5 per M tokens · Sonnet: $3/$15 per M tokens</div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-header"><div class="rev-name">📋 Subscriptions & Enterprise</div><div class="rev-numbers"><strong>~$7.0B</strong> · 21%</div></div>
+          <div class="rev-bar-bg"><div class="rev-bar-fill" style="width:21%;background:var(--ant-brown)"></div></div>
+          <div class="rev-note">Claude Pro, Claude for Work, Enterprise seats — committed spend รายเดือน/รายปี</div>
+        </div>
+      </div>
+      <p><strong>Enterprise dominates:</strong> 300,000+ business customers คิดเป็น ~80% ของ revenue Anthropic ไม่ได้ win จาก consumer เหมือน ChatGPT — win จาก enterprise ที่ต้องการ safety, compliance, และ reliability</p>
+      <p><strong>AWS Distribution Effect:</strong> Amazon invest $4B + distribute ผ่าน Bedrock ทำให้ Anthropic เข้าถึง enterprise AWS customer pool ที่ใหญ่มากโดยไม่ต้องสร้าง sales force ตัวเองทั้งหมด</p>
+    </div>
+  </section>
+
+  <section class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">07</div><div class="section-h2">How they Compound</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="callout gold"><p><strong>Safety-as-Moat:</strong> Enterprise customer เลือก Claude เพราะ safety และ compliance — โดยเฉพาะ regulated industries (finance, healthcare, legal) ที่ OpenAI ยังไม่ได้ win ใจเต็มที่ นี่คือ positioning ที่ deliberate และ defend ได้</p></div>
+      <div class="callout gold"><p><strong>Constitutional AI Flywheel:</strong> ยิ่งมี user มาก → ยิ่งได้ RLHF feedback มาก → model ดีขึ้น → ดึง user ใหม่ → เก็บ data มากขึ้น Anthropic ยังไม่ได้ lead ด้าน scale แต่มี quality loop ที่ทำงานได้</p></div>
+      <div class="callout dark"><p><strong>AWS + Google Ecosystem Lock-in:</strong> เมื่อ enterprise ใช้ Claude ผ่าน Bedrock หรือ Vertex — switching cost สูงมาก ต้อง re-engineer prompt, fine-tune, integrate ทั้งหมดใหม่ นี่คือ retention moat ที่เพิ่มขึ้นเรื่อยๆ ตามอายุ contract</p></div>
+      <p><strong>Claude Code สร้าง new flywheel:</strong> developer ใช้ Claude Code → เขียน app ที่ใช้ Claude API → ดึง user เข้า Claude ecosystem → Anthropic ได้ทั้ง tooling revenue และ inference revenue ในคนเดียวกัน</p>
+    </div>
+  </section>
+
+  <section class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">08</div><div class="section-h2">Current Situation &amp; Positioning</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="sit-item">
+        <div class="sit-tag tag-up">📈 Momentum</div>
+        <h4>Revenue Growth ที่ไม่มีในประวัติศาสตร์</h4>
+        <p>$4.6B → $81B ARR ใน 12 เดือน นี่คือ hypergrowth ที่หายากมาก enterprise AI adoption กำลัง cross chasm — บริษัทใหญ่ทั่วโลกกำลังเพิ่ม AI budget อย่างจริงจัง และ Claude อยู่ใน shortlist ทุกที่</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-up">📈 Momentum</div>
+        <h4>Q2 2026 — Profitable ครั้งแรก</h4>
+        <p>Anthropic ผ่าน profitability inflection ใน Q2 2026 แสดงว่า unit economics กำลังทำงาน compute cost ต่อ token กำลังลดลงตาม scale ในขณะที่ revenue ยังโต</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-watch">👁 จับตา</div>
+        <h4>Compute Cost — The Never-Ending Arms Race</h4>
+        <p>Training frontier model ใหม่แต่ละ generation ใช้เงิน compute มากขึ้นเรื่อยๆ Anthropic ต้องใช้เงินมหาศาลเพื่อ stay competitive ถ้า OpenAI หรือ Google ทุ่มมากกว่า — Anthropic เสี่ยงที่จะ fall behind</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-watch">👁 จับตา</div>
+        <h4>Valuation Multiple — 42x ARR หรือ 18x Forward</h4>
+        <p>$1.5T valuation บน $81B ARR = ~18x ARR ที่แพง แต่ Bloomberg Intelligence ประเมิน 12-13x projected 2027 revenue ถ้า growth ต่อเนื่อง valuation อาจยุติธรรม ถ้าชะลอ — downside ใหญ่มาก</p>
+      </div>
+      <div class="sit-item">
+        <div class="sit-tag tag-risk">⚠️ Risk</div>
+        <h4>PBC Structure — ดีสำหรับ Mission, ไม่แน่ใจสำหรับ Shareholder</h4>
+        <p>Public Benefit Corporation มีหน้าที่ทางกฎหมายต่อ "public benefit" ซึ่งอาจขัดแย้งกับการ maximize shareholder return ในสถานการณ์บางอย่าง นักลงทุน traditional อาจไม่คุ้นกับโครงสร้างนี้</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">09</div><div class="section-h2">Peers and Competitors</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="comp-block">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="font-size:24px">🤖</div><div><div class="comp-segment">Enterprise LLM / AI Assistant</div><div class="comp-pos">Strong Challenger — #2 Enterprise</div></div></div>
+        <div class="comp-player self"><div class="comp-name">Anthropic / Claude</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:20%;background:var(--ant-gold)"></div></div><div class="comp-detail">ผู้นำ enterprise safety · Claude 3.x/4.x family · AWS + Google distribution · 300K+ business customers · $33B+ revenue 9M 2026</div></div>
+        <div class="comp-player"><div class="comp-name">OpenAI / ChatGPT / GPT-4o</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:50%;background:#74aa9c"></div></div><div class="comp-detail">ผู้นำตลาด · 200M+ users · enterprise แข็ง · Microsoft/Azure distribution · first-mover ใน consumer AI</div></div>
+        <div class="comp-player"><div class="comp-name">Google / Gemini</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:20%;background:#4285f4"></div></div><div class="comp-detail">ได้เปรียบด้าน data, distribution, compute · Gemini ใน Google Workspace · vertical integration ที่ Anthropic ทำไม่ได้</div></div>
+        <div class="comp-player"><div class="comp-name">Meta / Llama (Open Source)</div><div class="comp-share-bar"><div class="comp-bar-fill" style="width:10%;background:#1877f2"></div></div><div class="comp-detail">Llama เปิด source ฟรี กดดัน pricing ของ Claude API ต่อเนื่อง enterprise ที่ run model เองไม่ต้องจ่าย Anthropic</div></div>
+        <div class="comp-verdict">Anthropic ชนะด้วย safety narrative และ enterprise compliance — ไม่ใช่ด้าน raw capability หรือ scale Meta's open-source เป็น structural threat ที่ต้องจับตา</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left"><div class="section-num">10</div><div class="section-h2">Their Seat in Jay's Universe</div></div>
+      <div class="toggle-icon">›</div>
+    </div>
+    <div class="section-content">
+      <div class="portfolio-card">
+        <div class="portfolio-card-header">
+          <div class="port-label">Shon's Assessment — Bucket Recommendation</div>
+          <h3>Wave Portfolio (25%)</h3>
+          <p>Mission: Catch momentum before the market fully prices it in. Wave holds businesses with strong growth vectors, emerging moats, or re-rating catalysts. Wave is not permanent — it graduates to Core when durable earnings are proven, or exits when momentum fades.</p>
+        </div>
+        <div class="portfolio-card-body">
+          <p style="margin-bottom:20px">Anthropic ผ่านการทดสอบสำคัญหลายอย่างแล้ว — real revenue, enterprise adoption, first profitable quarter — แต่ยังอยู่ใน <strong>transition จาก hypergrowth → durable compounder</strong> ที่ยังพิสูจน์ไม่เสร็จ Wave คือที่ที่เหมาะสม</p>
+          <div class="wave-traits">
+            <div class="wave-trait"><div class="trait-icon">🚀</div><div class="trait-name">Hypergrowth Real</div><div class="trait-desc">$4.6B → $81B ARR ใน 12 เดือน นี่คือ momentum ที่จริง ไม่ใช่ hype</div></div>
+            <div class="wave-trait"><div class="trait-icon">🏢</div><div class="trait-name">Enterprise Moat Forming</div><div class="trait-desc">safety narrative + AWS/GCP distribution + 300K customers = moat ที่กำลังก่อตัว</div></div>
+            <div class="wave-trait"><div class="trait-icon">✅</div><div class="trait-name">Profitable (ชั่วคราว)</div><div class="trait-desc">Q2 2026 กำไรครั้งแรก แต่ยังไม่ consistent ต้องดูอีก 2-3 ไตรมาส</div></div>
+            <div class="wave-trait"><div class="trait-icon">⚠️</div><div class="trait-name">Valuation Risk</div><div class="trait-desc">$1.5T ที่ 18x ARR — ถ้า growth ชะลอ downside ใหญ่มาก</div></div>
+          </div>
+          <div class="bucket-fit">
+            <h4>📊 Verdict: ANT → Wave — ด้วย Clear Graduation Path</h4>
+            <p>Anthropic เป็น Wave เพราะ growth ยังโดดเด่น แต่ durable earnings ยังไม่ proven consistently — Q2 กำไร Q3 ขาดทุน (แม้จะเป็น non-cash ส่วนใหญ่) PBC structure เพิ่ม uncertainty ด้าน shareholder priority ถ้า Anthropic prove consistent profitability ใน 3-4 ไตรมาสข้างหน้าและ maintain growth rate — graduate เป็น Core ได้ ถ้าชะลอหรือ OpenAI/Google ทิ้งห่าง — exit Wave. ไม่ใช่ FWB เพราะ thesis ระยะยาวชัด ไม่ใช่ tactical trade</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="doc-footer">
+  <div class="container">
+    <p>EisenTower · Hall of Frames — ANT / Anthropic PBC</p>
+    <p>Source: Anthropic S-1 Prospectus (October 2026) · Morningstar · Sacra · Bloomberg · Written November 28, 2026</p>
+    <p>For informational purposes only. Not investment advice.</p>
+    <div class="ant-dot">
+      <span style="background:var(--ant-dark)"></span>
+      <span style="background:var(--ant-gold)"></span>
+      <span style="background:var(--ant-brown)"></span>
+      <span style="background:var(--ant-cream)"></span>
+    </div>
+  </div>
+</footer>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  function toggleSection(h){
+    const c = h.nextElementSibling;
+    const isCollapsed = c.classList.contains('collapsed');
+    h.classList.toggle('collapsed', !isCollapsed);
+    c.classList.toggle('collapsed', !isCollapsed);
+  }
+  const btn = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => btn.classList.toggle('visible', scrollY > 300));
+  document.querySelectorAll('.toc-inner a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+</script>
+</body>
+</html>
