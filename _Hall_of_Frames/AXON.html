@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXON — Axon Enterprise | EisenTower Hall of Frames</title>
+  <style>
+    :root { --brand:#34312a; --accent:#ebc327; --tint:#fbf4d8; --ink:#182232; --muted:#4e5968; --line:#dbe0e7; --paper:#fff; --back:#f5f7fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--back); font:16px/1.75 system-ui,-apple-system,"Thonburi","Noto Sans Thai",sans-serif; }
+    a { color:var(--brand); text-underline-offset:.2em; }
+    a:focus-visible, .table-wrap:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+    .wrap { width:min(860px,calc(100% - 32px)); margin-inline:auto; }
+    .return { padding-block:12px; background:var(--paper); border-bottom:1px solid var(--line); }
+    .return a { font-size:.88rem; font-weight:700; }
+    header { padding:clamp(32px,6vw,56px) 0 30px; background:var(--paper); }
+    .meta { margin:0; color:var(--muted); font-size:.86rem; }
+    h1 { margin:8px 0 12px; font-size:clamp(2rem,5vw,3.5rem); line-height:1.12; letter-spacing:-.035em; }
+    h1 strong { color:var(--brand); }
+    .tagline { margin:0 0 14px; max-width:44em; font-size:1.1rem; }
+    .bar { margin-top:25px; height:4px; background:linear-gradient(90deg,var(--brand),var(--accent)); border-radius:2px; }
+    .toc { position:sticky; top:0; z-index:1; background:var(--paper); border-block:1px solid var(--line); }
+    .toc .wrap { display:flex; gap:5px; padding:8px 2px; overflow-x:auto; }
+    .toc a { flex:0 0 32px; line-height:30px; border:1px solid var(--line); border-radius:50%; text-align:center; text-decoration:none; font-size:.83rem; font-weight:700; }
+    .toc a:hover { background:var(--tint); }
+    main { padding:4px 0 28px; }
+    .section { background:var(--paper); border:1px solid var(--line); border-radius:12px; margin-top:18px; padding:clamp(15px,4vw,26px); scroll-margin-top:67px; }
+    h2 { margin:0 0 12px; font-size:1.27rem; line-height:1.4; }
+    h2 span { display:inline-block; margin-right:.4em; font-size:.78rem; color:var(--brand); letter-spacing:.04em; }
+    p { margin:0 0 .72em; }
+    ul { margin:0 0 .85em; padding-left:1.3em; }
+    li + li { margin-top:.38em; }
+    .sources { margin:14px 0 0; font-size:.82rem; line-height:1.65; color:var(--muted); }
+    .figures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:8px; margin:14px 0; }
+    .figures div { padding:10px 13px; border-radius:8px; background:var(--tint); }
+    .figures dt,.figures .note { font-size:.81rem; color:var(--muted); }
+    .figures dd { margin:0; font-size:1.45rem; font-weight:750; line-height:1.35; color:var(--brand); }
+    .figures .note { font-weight:500; }
+    .table-wrap { overflow-x:auto; margin:10px 0 14px; }
+    table { width:100%; border-collapse:collapse; font-size:.93rem; }
+    caption { text-align:left; font-size:.88rem; font-weight:700; margin-bottom:4px; }
+    th,td { padding:8px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    thead { background:var(--tint); }
+    .thesis { display:inline-block; padding:2px 10px; border-radius:20px; font-size:.82rem; font-weight:750; background:#edf2f9; }
+    .thesis.core { color:#155337; background:#e8f5ee; }
+    .thesis.wave { color:#184b8c; background:#ecf3ff; }
+    .thesis.fwb { color:#855000; background:#fff3d8; }
+    footer { padding:13px 0 24px; color:var(--muted); }
+    @media (max-width:375px) { .toc a { flex-basis:29px; line-height:27px; } }
+  </style>
+</head>
+<body>
+  <nav class="return" aria-label="Hall of Frames"><div class="wrap"><a href="index.html">← Hall of Frames</a></div></nav>
+  <header>
+    <div class="wrap">
+      <p class="meta">EisenTower · Hall of Frames</p>
+      <h1><strong>AXON</strong> — Axon Enterprise</h1>
+      <p class="tagline">Connected devices and evidence workflows for public safety agencies.</p>
+      <p class="meta">Nasdaq · <time datetime="2026-11-29">29 November 2026</time></p>
+      <div class="bar" aria-hidden="true"></div>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Sections"><div class="wrap"><a href="#s1" aria-label="01 · Who are they?">1</a><a href="#s2" aria-label="02 · Journey">2</a><a href="#s3" aria-label="03 · Track Record">3</a><a href="#s4" aria-label="04 · Know their Boss">4</a><a href="#s5" aria-label="05 · What do they Actually Do?">5</a><a href="#s6" aria-label="06 · How they Make Money">6</a><a href="#s7" aria-label="07 · How they Compound">7</a><a href="#s8" aria-label="08 · Current Situation &amp; Positioning">8</a><a href="#s9" aria-label="09 · Peers and Competitors">9</a><a href="#s10" aria-label="10 · Their Seat in Jay&#x27;s Universe">10</a></div></nav>
+  <main class="wrap">
+    <section class="section" id="s1" aria-labelledby="h1">
+      <h2 id="h1"><span>01</span> Who are they?</h2>
+      <p>Axon ขายอุปกรณ์บันทึกเหตุการณ์และซอฟต์แวร์ให้หน่วยงานความปลอดภัยสาธารณะ กล้องเป็นจุดเริ่มของข้อมูล ส่วนระบบบนคลาวด์ช่วยให้หน่วยงานจัดเก็บ ตรวจสอบสิทธิ์ และส่งต่อหลักฐานสำหรับงานสอบสวนและคดี</p>
+      <dl class="figures">
+      <div><dt>รายได้ Q3 2026</dt><dd>$909M</dd><dd class="note">+28% YoY</dd></div>
+      <div><dt>Software & Services</dt><dd>$437M</dd><dd class="note">+43% YoY</dd></div>
+      <div><dt>Recurring revenue</dt><dd>$1.75B</dd><dd class="note">ARR ณ 30 ก.ย. 2026</dd></div></dl>
+      <p class="sources"><a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a> · <a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a></p>
+    </section>
+    <section class="section" id="s2" aria-labelledby="h2">
+      <h2 id="h2"><span>02</span> Journey</h2>
+      <ul>
+      <li><strong>ยุค TASER International</strong> สร้างช่องทางขายให้หน่วยงานบังคับใช้กฎหมายผ่านอุปกรณ์ภาคสนาม</li>
+      <li><strong>กล้องและหลักฐานดิจิทัล</strong> เพิ่มกล้องติดตัวและระบบ Evidence ทำให้ความสัมพันธ์กับหน่วยงานขยายจากการส่งอุปกรณ์ไปสู่ซอฟต์แวร์ที่ใช้ในงานประจำ</li>
+      <li><strong>2017 เป็นต้นมา</strong> เปลี่ยนชื่อเป็น Axon และขยายไปยังระบบจัดเก็บคดี การประสานงานแบบเรียลไทม์ และการรับแจ้งเหตุ</li></ul>
+      <p class="sources"><a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a></p>
+    </section>
+    <section class="section" id="s3" aria-labelledby="h3">
+      <h2 id="h3"><span>03</span> Track Record</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ผลจริงและฐานรายได้ประจำ (USD)">
+      <table><caption>ผลจริงและฐานรายได้ประจำ (USD)</caption>
+      <thead>
+      <tr><th scope="col">งวด</th><th scope="col">รายได้รวม</th><th scope="col">บริบท</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">FY2024</th><td>$2.1B</td><td>ฐานก่อนการขยายปี 2025</td></tr>
+      <tr><th scope="row">FY2025</th><td>$2.8B</td><td>+33% YoY</td></tr>
+      <tr><th scope="row">Q3 2026</th><td>$909M</td><td>กำไรสุทธิ GAAP $57M</td></tr></tbody></table></div>
+      <p>ฐานรายได้ประจำ ณ สิ้น Q3 โตประมาณ 40% YoY และ net revenue retention อยู่ที่ 126% ตามนิยามบริษัท ชี้ว่าลูกค้ากลุ่มเดิมโดยรวมซื้อเพิ่มแม้รวมผลของการลดหรือเลิกใช้แล้ว กระแสเงินสดอิสระติดลบ $19M ในไตรมาส จึงต้องอ่านการขายเพิ่มควบคู่กับต้นทุนสต็อกและการส่งมอบ</p>
+      <p class="sources"><a href="https://investor.axon.com/2026-02-24-Axon-reports-Q4-2025-revenue-of-797-million%2C-up-39-year-over-year">Axon FY2025</a> · <a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a></p>
+    </section>
+    <section class="section" id="s4" aria-labelledby="h4">
+      <h2 id="h4"><span>04</span> Know their Boss</h2>
+      <p>Rick Smith เป็นผู้ร่วมก่อตั้งและ CEO แนวทางที่เห็นจากการตัดสินใจของบริษัทคือใช้ฐานลูกค้าอุปกรณ์เดิมขยายไปสู่การจัดการหลักฐาน จากนั้นเพิ่มซอฟต์แวร์และอุปกรณ์สำหรับขั้นก่อนและหลังเกิดเหตุ ดีล Skydio ทำให้การจัดสรรเงินทุนเป็นโจทย์สำคัญควบคู่กับการพัฒนาผลิตภัณฑ์</p>
+      <p class="sources"><a href="https://investor.axon.com/management-team?item=126">Rick Smith</a> · <a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a> · <a href="https://investor.axon.com/2026-11-05-Axon-Invests-1-2-Billion-in-Skydio-to-Build-the-Future-of-Drone-as-First-Responder">Skydio investment and distribution agreement</a></p>
+    </section>
+    <section class="section" id="s5" aria-labelledby="h5">
+      <h2 id="h5"><span>05</span> What do they Actually Do?</h2>
+      <ul>
+      <li><strong>รับข้อมูล</strong> กล้องติดตัวและกล้องในรถส่งไฟล์เข้าสู่ระบบหลักฐานดิจิทัล</li>
+      <li><strong>จัดการหลักฐาน</strong> ผู้ใช้ที่ได้รับอนุญาตค้นหา จัดการสิทธิ์ และส่งต่อไฟล์พร้อมประวัติการเข้าถึง</li>
+      <li><strong>เชื่อมขั้นตอนอื่น</strong> Records, 911 และเครื่องมือปฏิบัติการเพิ่มจุดที่หน่วยงานทำงานบนแพลตฟอร์มเดียวกัน การใช้ข้อมูลต้องเป็นไปตามข้อกำหนดของหน่วยงาน</li></ul>
+      <p class="sources"><a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a> · <a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a></p>
+    </section>
+    <section class="section" id="s6" aria-labelledby="h6">
+      <h2 id="h6"><span>06</span> How they Make Money</h2>
+      <p>Connected Devices ทำรายได้ $472M ใน Q3 ด้วย gross margin 43.0% ส่วน Software &amp; Services ทำ $437M ด้วย gross margin 71.4% สัญญาซอฟต์แวร์และแพ็กเกจอุปกรณ์หลายปีช่วยให้มีรายได้ตามระยะเวลา ส่วนยอดติดตั้งฮาร์ดแวร์และบริการวิชาชีพเปลี่ยนส่วนผสมรายได้และอัตรากำไรได้</p>
+      <p class="sources"><a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a></p>
+    </section>
+    <section class="section" id="s7" aria-labelledby="h7">
+      <h2 id="h7"><span>07</span> How they Compound</h2>
+      <p>เมื่อหน่วยงานเก็บหลักฐานและฝึกเจ้าหน้าที่บนซอฟต์แวร์แล้ว ระบบอื่นที่เชื่อมกันได้ช่วยลดงานย้ายข้อมูลและการฝึกซ้ำ Axon จึงมีโอกาสขายผลิตภัณฑ์เพิ่มในหน่วยงานเดิม การทบต้นต้องอาศัยความน่าเชื่อถือของระบบ การคุ้มครองข้อมูล และความคุ้มค่าที่ผ่านการจัดซื้อรอบถัดไป</p>
+      <p class="sources"><a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a> · <a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a></p>
+    </section>
+    <section class="section" id="s8" aria-labelledby="h8">
+      <h2 id="h8"><span>08</span> Current Situation &amp; Positioning</h2>
+      <p>5 พฤศจิกายน Axon ประกาศลงทุนเพิ่ม $1.2B ใน Skydio ทำให้สัดส่วนถือครองตามฐาน fully diluted ขึ้นเป็น 37% พร้อมสิทธิ์จัดจำหน่ายด้านความปลอดภัยสาธารณะในสหรัฐฯ และแคนาดา โอกาสคือการขายร่วมผ่านฐานหน่วยงานเดิม ขณะเดียวกัน Axon ระบุว่างาน Federal Dedrone สามโครงการที่เคยคาดไว้ราว $130M จะไม่รับรู้ในปี 2026 สองเรื่องนี้แสดงทั้งทางขยายผลิตภัณฑ์และความผันผวนจากกำหนดงานภาครัฐ</p>
+      <p class="sources"><a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a> · <a href="https://investor.axon.com/2026-11-05-Axon-Invests-1-2-Billion-in-Skydio-to-Build-the-Future-of-Drone-as-First-Responder">Skydio investment and distribution agreement</a></p>
+    </section>
+    <section class="section" id="s9" aria-labelledby="h9">
+      <h2 id="h9"><span>09</span> Peers and Competitors</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ทางเลือกของหน่วยงาน">
+      <table><caption>ทางเลือกของหน่วยงาน</caption>
+      <thead>
+      <tr><th scope="col">ผู้เล่น</th><th scope="col">ความสัมพันธ์</th><th scope="col">สิ่งที่ต้องเทียบ</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Motorola Solutions (MSI)</th><td>คู่แข่งในบางหมวด</td><td>กล้องติดตัว หลักฐานดิจิทัล และระบบศูนย์สั่งการ</td></tr>
+      <tr><th scope="row">ผู้ขายซอฟต์แวร์เฉพาะทาง</th><td>สินค้าทดแทนในบางขั้นตอน</td><td>ซื้อระบบแยกชิ้นและเชื่อมข้อมูลเอง เทียบกับชุดที่ทำงานร่วมกัน</td></tr>
+      <tr><th scope="row">Skydio</th><td>พันธมิตรและบริษัทที่ Axon ลงทุน</td><td>การจัดจำหน่ายและผสานงานโดรนเข้ากับระบบของหน่วยงาน</td></tr></tbody></table></div>
+      <p class="sources"><a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a> · <a href="https://investor.axon.com/2026-11-05-Axon-Invests-1-2-Billion-in-Skydio-to-Build-the-Future-of-Drone-as-First-Responder">Skydio investment and distribution agreement</a></p>
+    </section>
+    <section class="section" id="s10" aria-labelledby="h10">
+      <h2 id="h10"><span>10</span> Their Seat in Jay&#x27;s Universe</h2>
+      <p class="thesis wave">Wave</p>
+      <p><strong>Wave</strong> สอดคล้องกับโอกาสเปลี่ยนจากระบบหลักฐานที่มีฐานแล้วเป็นแพลตฟอร์มสำหรับงานหลายขั้นตอน หลักฐานยืนยันคือการขายซอฟต์แวร์เพิ่มนอกฐานกล้องและการเปลี่ยนรายได้ตามสัญญาเป็นเงินสด การเลื่อนโครงการและเงินลงทุนในธุรกิจใหม่ทำให้ต้องดูผลจริงควบคู่กับ ARR</p>
+      <p class="sources"><a href="https://investor.axon.com/2026-11-05-Axon-reports-record-Q3-2026-revenue-of-909-million%2C-up-28-year-over-year">Axon Q3 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm">FY2025 Form 10-K</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><p class="meta">EisenTower Research · <a href="index.html">Hall of Frames</a></p></footer>
+</body>
+</html>
